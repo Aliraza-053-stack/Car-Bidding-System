@@ -1,0 +1,15 @@
+flowchart TD
+    Buyer((Buyer))
+    Seller((Seller))
+    Stripe((Stripe Payment Gateway))
+    
+    System((5.0 Instant Buy & Escrow Module))
+    
+    Buyer -- Instant Buy Request, Checkout Details --> System
+    System -- Payment UI, Success/Fail Confirmation --> Buyer
+    
+    System -- Payment Intent, CC Tokens --> Stripe
+    Stripe -- Transaction Status, Webhook Alerts --> System
+    
+    System -- Escrow Release Alert --> Seller
+    Seller -- Vehicle Handover Confirmation --> System

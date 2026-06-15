@@ -1,0 +1,17 @@
+erDiagram
+    SEARCH_LOG {
+        string log_id PK
+        string user_id FK
+        string SearchTerm
+        string FiltersApplied
+        timestamp SearchedAt
+    }
+    
+    VEHICLE_CATEGORY {
+        string category_id PK
+        string Name "SUV | Sedan | Truck"
+        string Description
+    }
+
+    USER ||--o{ SEARCH_LOG : executes
+    VEHICLE_CATEGORY ||--o{ VEHICLE : categorizes

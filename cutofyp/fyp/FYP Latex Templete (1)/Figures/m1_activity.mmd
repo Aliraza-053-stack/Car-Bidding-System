@@ -1,0 +1,19 @@
+stateDiagram-v2
+    state "Start Login Process" as s1
+    state "Input Credentials" as s2
+    state "Check Database" as s3
+    state "Verify Hash" as s4
+    state "Generate JWT" as s5
+    state "Redirect to Dashboard" as s6
+    state "Show Error Message" as s7
+
+    [*] --> s1
+    s1 --> s2
+    s2 --> s3 : Submit
+    s3 --> s4 : User Found
+    s3 --> s7 : User Not Found
+    s4 --> s5 : Hash Matches
+    s4 --> s7 : Invalid Hash
+    s5 --> s6
+    s6 --> [*]
+    s7 --> s2 : Retry

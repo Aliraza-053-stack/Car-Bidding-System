@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph Admin Oversight and Moderation Module
+        
+        Approve([Approve Vehicle Listings])
+        Reject([Reject/Hide Listings])
+        ManageUsers([Suspend/Restore Users])
+        Monitor([Monitor Active Auctions & Bids])
+        Resolve([Resolve Escrow Disputes])
+    end
+
+    Admin((fa:fa-user Admin))
+    Seller((fa:fa-user Seller))
+    Buyer((fa:fa-user Buyer))
+
+    Admin -->|Validates| Approve
+    Admin -->|Denies| Reject
+    Admin -->|Bans/Unbans| ManageUsers
+    Admin -->|Oversees| Monitor
+    Admin -->|Arbitrates| Resolve
+    
+    Seller -->|Awaits| Approve
+    
+    Buyer -->|Raises Dispute| Resolve
+    Seller -->|Participates| Resolve

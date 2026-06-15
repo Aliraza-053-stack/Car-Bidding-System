@@ -1,0 +1,14 @@
+erDiagram
+    TRANSACTION {
+        string transaction_id PK
+        string vehicle_id FK
+        string buyer_id FK
+        string seller_id FK
+        int Amount
+        string StripeSessionID
+        string EscrowStatus "Held | Released | Refunded"
+        timestamp ProcessedAt
+    }
+    
+    VEHICLE ||--o| TRANSACTION : finalizes
+    USER ||--o{ TRANSACTION : initiates

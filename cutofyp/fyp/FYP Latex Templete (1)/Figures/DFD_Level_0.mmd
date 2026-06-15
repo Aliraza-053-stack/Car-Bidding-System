@@ -1,0 +1,20 @@
+flowchart TD
+    %% Level 0 DFD
+    Buyer((Buyer))
+    Seller((Seller))
+    Admin((Admin))
+    PaymentSys((Payment Gateway))
+    
+    System((0. Car Bidding System))
+    
+    Buyer -- Search Criteria, Bid Data, Payment Info --> System
+    System -- Vehicle Results, Bid Updates, Purchase Confirmation --> Buyer
+    
+    Seller -- Vehicle Details, Images, Acceptance --> System
+    System -- Bid Alerts, Payment Receipt, Verification Status --> Seller
+    
+    Admin -- Moderation Commands, Config --> System
+    System -- Activity Reports, Reported Users --> Admin
+    
+    System -- Payment Tokens, Amounts --> PaymentSys
+    PaymentSys -- Success/Fail Status --> System

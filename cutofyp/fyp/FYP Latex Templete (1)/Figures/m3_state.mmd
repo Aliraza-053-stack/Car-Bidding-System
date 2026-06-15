@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> Default_List : Opens Page
+    Default_List --> Filtered_List : Applies Filters
+    Filtered_List --> Filtered_List : Changes Filters
+    Filtered_List --> Default_List : Clears Filters
+    
+    Default_List --> View_Details : Clicks Listing
+    Filtered_List --> View_Details : Clicks Listing
+    
+    View_Details --> Default_List : Returns Back
+    View_Details --> Filtered_List : Returns Back
+    View_Details --> [*] : Leaves Site

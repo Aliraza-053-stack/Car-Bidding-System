@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> Idle : Listing Active
+    Idle --> Pending_Payment : Buyer Clicks 'Instant Buy'
+    
+    Pending_Payment --> Idle : Payment Fails / Timeout
+    Pending_Payment --> Escrow_Held : Payment Successful
+    
+    Escrow_Held --> Dispute : Buyer Opens Dispute
+    Dispute --> Refunded : Admin Resolves for Buyer
+    Dispute --> Released : Admin Resolves for Seller
+    
+    Escrow_Held --> Released : Buyer Confirms Delivery
+    
+    Released --> [*]
+    Refunded --> [*]

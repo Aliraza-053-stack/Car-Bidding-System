@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> Evaluating : User Submits Bid
+    Evaluating --> Rejected : Bid < Highest
+    Evaluating --> Rejected : Auction Closed
+    Evaluating --> Accepted : Valid Bid
+    
+    Accepted --> Broadcasted : Live Room Update Sent
+    Broadcasted --> Outbid : Newer Better Bid Received
+    Broadcasted --> Winner : Auction Time Expires
+    
+    Winner --> [*]
+    Rejected --> [*]
+    Outbid --> [*]

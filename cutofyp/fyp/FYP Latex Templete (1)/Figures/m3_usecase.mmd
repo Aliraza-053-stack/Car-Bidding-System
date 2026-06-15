@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph "Search and Browsing Module"
+        
+        Browse([Browse All Active Listings])
+        Search([Keyword Search])
+        Filter([Apply Filters])
+        View([View Vehicle Details])
+        Compare([Compare Vehicles])
+    end
+
+    Buyer((fa:fa-user Buyer))
+    Unregistered((fa:fa-user Unregistered User))
+
+    Buyer -->|Views Feed| Browse
+    Unregistered -->|Views Feed| Browse
+    
+    Buyer -->|Inputs Keywords| Search
+    Unregistered -->|Inputs Keywords| Search
+    
+    Buyer -->|Refines Results| Filter
+    Unregistered -->|Refines Results| Filter
+    
+    Buyer -->|Checks Details| View
+    Unregistered -->|Checks Details| View
+    
+    Buyer -->|Evaluates| Compare

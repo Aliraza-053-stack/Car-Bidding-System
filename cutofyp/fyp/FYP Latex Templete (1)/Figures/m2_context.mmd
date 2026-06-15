@@ -1,0 +1,14 @@
+flowchart TD
+    Seller((Seller))
+    Buyer((Buyer))
+    Cloudinary((Cloudinary/Image Hosting))
+    
+    System((2.0 Vehicle Listing Module))
+    
+    Seller -- Vehicle Specs, Images, Price Config --> System
+    System -- Listing Status, Success Alert --> Seller
+    
+    System -- Image Files --> Cloudinary
+    Cloudinary -- Image URLs --> System
+    
+    System -- Vehicle Details --> Buyer

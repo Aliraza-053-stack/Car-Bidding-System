@@ -1,0 +1,40 @@
+.bids-section {
+  margin-top: 20px;
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.outdated-events-section {
+  margin-top: 20px;
+  background-color: #fff7e6;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.bids-list, .outdated-events-list {
+  list-style: none;
+  padding: 0;
+}
+
+.bid-item, .outdated-event-item {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.bid-item:last-child, .outdated-event-item:last-child {
+  border-bottom: none;
+}
+
+.bid-item p, .outdated-event-item p {
+  margin: 5px 0;
+}
+
+.outdated-event-image {
+  width: 100%;
+  max-width: 300px;
+  margin-top: 10px;
+  border-radius: 5px;
+}

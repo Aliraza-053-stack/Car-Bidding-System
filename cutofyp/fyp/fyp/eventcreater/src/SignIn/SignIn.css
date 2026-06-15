@@ -1,0 +1,73 @@
+/* SignIn.css */
+.sign-in-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    font-family: 'Arial', sans-serif;
+  }
+  
+  .sign-in-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    padding: 2rem;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+  }
+  
+  .sign-in-title {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+  }
+  
+  .sign-in-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .sign-in-label {
+    font-size: 1rem;
+    color: #555;
+    text-align: left;
+  }
+  
+  .sign-in-input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  
+  .sign-in-input:focus {
+    border-color: #2575fc;
+    outline: none;
+    box-shadow: 0 0 4px rgba(37, 117, 252, 0.5);
+  }
+  
+  .sign-in-button {
+    background: #2575fc;
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .sign-in-button:hover {
+    background: #0056b3;
+  }
+  
+  .sign-in-message {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #e74c3c;
+  }
+  

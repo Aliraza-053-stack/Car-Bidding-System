@@ -1,0 +1,285 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHAPTER 3 – REQUIREMENT ANALYSIS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Requirement Analysis}
+
+%===========================================================
+\section{Introduction to Requirement Analysis}
+%===========================================================
+
+This chapter presents a structured and formal specification of the system requirements for the Car Bidding System. The objective is to define the exact capabilities of the 7 core modules identified during the planning phase. The requirements documented here serve as a technical foundation for implementation, validation, and system testing.
+
+%===========================================================
+\section{User Classes and Characteristics}
+%===========================================================
+
+\begin{table}[h]
+\centering
+\caption{User Classes and Characteristics}
+\begin{tabularx}{\textwidth}{|p{3cm}|X|p{3cm}|}
+\hline
+\textbf{User Class} & \textbf{Description} & \textbf{Technical Level} \\
+\hline
+Administrator & Manages system configuration, moderates listings, handles disputes, and monitors logs. & Advanced \\
+\hline
+Seller & Posts vehicle listings, manages photos, sets Instant Buy prices, and receives escrow payments. & Basic \\
+\hline
+Buyer & Browses vehicles, participates in real-time auctions, and executes Instant Buy purchases. & Basic \\
+\hline
+\end{tabularx}
+\end{table}
+
+%===========================================================
+\section{System Modules and Functional Requirements}
+%===========================================================
+
+The system has been carefully expanded into 7 granular modules to ensure separation of concerns.
+
+%-----------------------------------------------------------
+\subsection{Module 1: User Management Module}
+%-----------------------------------------------------------
+
+\begin{table}[H]
+\centering
+\caption{Functional Requirements: User Management}
+\begin{tabularx}{\textwidth}{|c|p{4cm}|X|}
+\hline
+\textbf{Req ID} & \textbf{Requirement Name} & \textbf{Description} \\ \hline
+FR-1.1 & Account Registration & The system shall allow users to register as Buyers or Sellers using email. \\ \hline
+FR-1.2 & JWT Authentication & Secure login mechanism using hashed passwords and JSON Web Tokens. \\ \hline
+FR-1.3 & Profile Management & Users shall be able to update their name, avatar, and contact details. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Use Case Specification: User Registration}
+\begin{tabularx}{\textwidth}{|p{4cm}|X|}
+\hline
+\textbf{Use Case ID} & UC-01 \\ \hline
+\textbf{Actor} & Buyer / Seller \\ \hline
+\textbf{Description} & Process of creating a new account on the platform. \\ \hline
+\textbf{Pre-condition} & User must have a valid email address. \\ \hline
+\textbf{Post-condition} & User account is created and pending verification. \\ \hline
+\end{tabularx}
+\end{table}
+
+%-----------------------------------------------------------
+\subsection{Module 2: Vehicle Listing Management Module}
+%-----------------------------------------------------------
+
+\begin{table}[H]
+\centering
+\caption{Functional Requirements: Vehicle Listing}
+\begin{tabularx}{\textwidth}{|c|p{4cm}|X|}
+\hline
+\textbf{Req ID} & \textbf{Requirement Name} & \textbf{Description} \\ \hline
+FR-2.1 & Listing Form & Sellers shall provide vehicle specifications (Make, Model, Year, Mileage). \\ \hline
+FR-2.2 & Multi-Image Support & Support for uploading up to 5 clear vehicle images via Cloudinary. \\ \hline
+FR-2.3 & Pricing Strategy & Option to set starting bid and a global Instant Buy price. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Use Case Specification: Post Vehicle Listing}
+\begin{tabularx}{\textwidth}{|p{4cm}|X|}
+\hline
+\textbf{Use Case ID} & UC-02 \\ \hline
+\textbf{Actor} & Seller \\ \hline
+\textbf{Description} & Authenticated seller submits a vehicle for auction. \\ \hline
+\textbf{Pre-condition} & Seller must be logged in. \\ \hline
+\textbf{Post-condition} & Vehicle listing is sent to Admin for approval. \\ \hline
+\end{tabularx}
+\end{table}
+
+%-----------------------------------------------------------
+\subsection{Module 3: Search and Browsing Module}
+%-----------------------------------------------------------
+
+\begin{table}[H]
+\centering
+\caption{Functional Requirements: Search \& Browsing}
+\begin{tabularx}{\textwidth}{|c|p{4cm}|X|}
+\hline
+\textbf{Req ID} & \textbf{Requirement Name} & \textbf{Description} \\ \hline
+FR-3.1 & Paginated Listing Feed & System shall display all active auctions in a user-friendly paginated grid. \\ \hline
+FR-3.2 & Advanced Search Filters & Buyers can filter by Make, Model, Year, and maximum bid price. \\ \hline
+FR-3.3 & Visual Detail View & Detailed view including carousel images and current high bid value. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Use Case Specification: Search Vehicles}
+\begin{tabularx}{\textwidth}{|p{4cm}|X|}
+\hline
+\textbf{Use Case ID} & UC-03 \\ \hline
+\textbf{Actor} & Buyer / Unregistered User \\ \hline
+\textbf{Description} & Finding a specific vehicle using keyword search or filters. \\ \hline
+\textbf{Pre-condition} & User navigates to the marketplace page. \\ \hline
+\textbf{Post-condition} & Filtered list of matching vehicles is displayed. \\ \hline
+\end{tabularx}
+\end{table}
+
+%-----------------------------------------------------------
+\subsection{Module 4: Real-Time Bidding Engine Module}
+%-----------------------------------------------------------
+
+\begin{table}[H]
+\centering
+\caption{Functional Requirements: Bidding Engine}
+\begin{tabularx}{\textwidth}{|c|p{4cm}|X|}
+\hline
+\textbf{Req ID} & \textbf{Requirement Name} & \textbf{Description} \\ \hline
+FR-4.1 & Atomic Bid Placement & Securely place a bid that must be higher than the current high bid. \\ \hline
+FR-4.2 & Live WebSocket Pub/Sub & Instant broadcast of new bid amounts to all active viewers. \\ \hline
+FR-4.3 & Auction Expiry Logic & Automatically stop accepting bids when the timer hits zero. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Use Case Specification: Place Bid}
+\begin{tabularx}{\textwidth}{|p{4cm}|X|}
+\hline
+\textbf{Use Case ID} & UC-04 \\ \hline
+\textbf{Actor} & Buyer \\ \hline
+\textbf{Description} & Participation in an active live auction. \\ \hline
+\textbf{Pre-condition} & Buyer is logged in and auction is active. \\ \hline
+\textbf{Post-condition} & Bid is recorded and broadcasted to all users. \\ \hline
+\end{tabularx}
+\end{table}
+
+%-----------------------------------------------------------
+\subsection{Module 5: Instant Buy \& Escrow Module}
+%-----------------------------------------------------------
+
+\begin{table}[H]
+\centering
+\caption{Functional Requirements: Instant Buy \& Escrow}
+\begin{tabularx}{\textwidth}{|c|p{4cm}|X|}
+\hline
+\textbf{Req ID} & \textbf{Requirement Name} & \textbf{Description} \\ \hline
+FR-5.1 & One-Click Purchase & Immediate transition to checkout at the fixed Seller-defined price. \\ \hline
+FR-5.2 & Secured Escrow Holding & Funds must be securely held via Stripe until buyer confirmation. \\ \hline
+FR-5.3 & Payout Management & Automated distribution of funds to the Seller's connected account. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Use Case Specification: Secure Checkout}
+\begin{tabularx}{\textwidth}{|p{4cm}|X|}
+\hline
+\textbf{Use Case ID} & UC-05 \\ \hline
+\textbf{Actor} & Buyer \\ \hline
+\textbf{Description} & Buying a car immediately without an auction process. \\ \hline
+\textbf{Pre-condition} & Vehicle must have a "Buy Now" price set by the seller. \\ \hline
+\textbf{Post-condition} & Transaction marked as "Paid" and vehicle hidden from bidding. \\ \hline
+\end{tabularx}
+\end{table}
+
+%-----------------------------------------------------------
+\subsection{Module 6: Admin Oversight \& Moderation Module}
+%-----------------------------------------------------------
+
+\begin{table}[H]
+\centering
+\caption{Functional Requirements: Admin Oversight}
+\begin{tabularx}{\textwidth}{|c|p{4cm}|X|}
+\hline
+\textbf{Req ID} & \textbf{Requirement Name} & \textbf{Description} \\ \hline
+FR-6.1 & Post Moderation Queue & Admins must manually approve or reject any new vehicle listing. \\ \hline
+FR-6.2 & User Suspension & Targeted banning of users violating platform terms of service. \\ \hline
+FR-6.3 & Escrow Resolution & Releasing or refunding escrow funds during transaction disputes. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Use Case Specification: Approve Listing}
+\begin{tabularx}{\textwidth}{|p{4cm}|X|}
+\hline
+\textbf{Use Case ID} & UC-06 \\ \hline
+\textbf{Actor} & Administrator \\ \hline
+\textbf{Description} & Ensuring listing quality before it goes live. \\ \hline
+\textbf{Pre-condition} & A new listing has been submitted by a seller. \\ \hline
+\textbf{Post-condition} & Listing becomes visible to all buyers. \\ \hline
+\end{tabularx}
+\end{table}
+
+%-----------------------------------------------------------
+\subsection{Module 7: Notifications \& Logging Module}
+%-----------------------------------------------------------
+
+\begin{table}[H]
+\centering
+\caption{Functional Requirements: Notifications \& Logging}
+\begin{tabularx}{\textwidth}{|c|p{4cm}|X|}
+\hline
+\textbf{Req ID} & \textbf{Requirement Name} & \textbf{Description} \\ \hline
+FR-7.1 & Outbid Notifications & Immediate notification (Email/App) when a user's bid is surpassed. \\ \hline
+FR-7.2 & Transaction Receipts & Sending automated PDF invoices and payment confirmations. \\ \hline
+FR-7.3 & Systematic Audit Trails & Invalidate role-based sessions and log all financial movement. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Use Case Specification: Send Alert}
+\begin{tabularx}{\textwidth}{|p{4cm}|X|}
+\hline
+\textbf{Use Case ID} & UC-07 \\ \hline
+\textbf{Actor} & System Process \\ \hline
+\textbf{Description} & Internal trigger to notify relevant parties of an event. \\ \hline
+\textbf{Pre-condition} & An event (bid, sale, ban) has occurred. \\ \hline
+\textbf{Post-condition} & User receives the notification in real-time. \\ \hline
+\end{tabularx}
+\end{table}
+
+%===========================================================
+\section{Requirements Traceability Matrix}
+%===========================================================
+
+The following table ensures that all functional requirements map to their respective implementation modules.
+
+\begin{table}[h]
+\centering
+\caption{Traceability Matrix}
+\begin{tabularx}{\textwidth}{|c|p{4cm}|X|}
+\hline
+\textbf{Module} & \textbf{Requirement ID} & \textbf{Description Summary} \\ \hline
+M1 & FR-1.1 to 1.3 & User Auth and Account Security \\ \hline
+M2 & FR-2.1 to 2.3 & Vehicle Listing and Asset Management \\ \hline
+M3 & FR-3.1 to 3.3 & Product Discovery and Feed Filtering \\ \hline
+M4 & FR-4.1 to 4.3 & WebSocket Bidding and Auction Logic \\ \hline
+M5 & FR-5.1 to 5.3 & Instant Buy Transaction and Escrow \\ \hline
+M6 & FR-6.1 to 6.3 & System Moderation and Payout Resolution \\ \hline
+M7 & FR-7.1 to 7.3 & Async Alerts and Audit Trails \\ \hline
+\end{tabularx}
+\end{table}
+
+%===========================================================
+\section{Non-Functional Requirements Summary}
+%===========================================================
+
+\begin{table}[h]
+\centering
+\caption{Non-Functional Constraints}
+\begin{tabularx}{\textwidth}{|c|p{3cm}|X|}
+\hline
+\textbf{ID} & \textbf{Attribute} & \textbf{Requirement Description} \\ \hline
+NFR-1 & Performance & Broadcast latency must be < 1s via WebSockets. \\ \hline
+NFR-2 & Security & PCI-DSS compliance via Stripe; BCrypt hashing for sensitive data. \\ \hline
+NFR-3 & Scalability & Support 500+ concurrent WebSocket connections per room. \\ \hline
+NFR-4 & Usability & Responsive layout for mobile and desktop browsers. \\ \hline
+\end{tabularx}
+\end{table}
+
+%===========================================================
+\section*{Chapter Summary}
+%===========================================================
+
+This chapter thoroughly specified the functional boundary of the Car Bidding System by breaking it down into 7 precise, actionable modules ranging from real-time bidding to administrative oversight. The resulting functional and non-functional requirements serve as the direct blueprint for the diagrammatic structural designs found in Chapter 4.

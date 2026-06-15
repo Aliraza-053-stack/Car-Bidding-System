@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> Draft : Seller starts listing
+    Draft --> Pending_Approval : Seller publishes
+    
+    Pending_Approval --> Active : Admin Approves
+    Pending_Approval --> Rejected : Admin Rejects
+    Rejected --> Draft : Seller Fixes Issues
+    
+    Active --> Bidding_Closed : Time Expires / Sold
+    Active --> Suspended : Admin Action
+    
+    Suspended --> Active : Admin Restores
+    Suspended --> [*] : Deleted
+    Bidding_Closed --> [*]

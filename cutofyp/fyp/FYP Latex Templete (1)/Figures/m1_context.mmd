@@ -1,0 +1,15 @@
+flowchart TD
+    UnregisteredUser((Unregistered User))
+    RegisteredUser((Registered User))
+    Admin((Admin))
+    
+    System((1.0 User Management Module))
+    
+    UnregisteredUser -- Credentials (Name, Email, Password) --> System
+    System -- Verification Email, Success Status --> UnregisteredUser
+    
+    RegisteredUser -- Login Credentials, Profile Updates --> System
+    System -- Auth Token, Profile Data --> RegisteredUser
+    
+    Admin -- Moderation Requests --> System
+    System -- User Logs, Access Control Status --> Admin

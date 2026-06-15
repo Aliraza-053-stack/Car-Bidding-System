@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph Notifications and Logging Module
+        
+        GenerateAlert([Generate System Alert])
+        SendEmail([Dispatch Email Notification])
+        LogActivity([Log User/System Activity to DB])
+        ViewLogs([Admin Views Activity Logs])
+        MarkRead([User Marks Alert as Read])
+    end
+
+    System((fa:fa-cogs System Core))
+    User((fa:fa-user Buyer/Seller))
+    Admin((fa:fa-user Admin))
+    EmailProvider((fa:fa-envelope SMTP / Nodemailer))
+
+    System -->|Triggers| GenerateAlert
+    GenerateAlert -->|Queues| SendEmail
+    GenerateAlert -->|Records| LogActivity
+    
+    SendEmail -->|SMTP Relay| EmailProvider
+    
+    User -->|Acknowledges| MarkRead
+    Admin -->|Audits| ViewLogs

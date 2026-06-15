@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> Unregistered : Visits Website
+    Unregistered --> Pending_Verification : Submits Registration Form
+    Pending_Verification --> Unregistered : Invalid/Duplicate Email
+    Pending_Verification --> Active : Email Verified
+    
+    Active --> Logged_In : Submits Valid Login
+    Active --> Locked : Too Many Failed Logins
+    
+    Logged_In --> Updating_Profile : Edits Info
+    Updating_Profile --> Logged_In : Saves Info
+    
+    Logged_In --> Active : Logs Out
+    
+    Active --> Suspended : Admin Action
+    Suspended --> Active : Admin Restores
+    Suspended --> [*] : Admin Deletes
+    Logged_In --> [*]

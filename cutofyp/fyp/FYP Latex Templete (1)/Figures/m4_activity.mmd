@@ -1,0 +1,20 @@
+stateDiagram-v2
+    state "Buyer Submits Bid" as s1
+    state "Fetch Vehicle & Highest Bid" as s2
+    state "Decision: Is Active AND Amount > High?" as s3
+    state "Write DB (Status: Accepted)" as s4
+    state "Update Previous Bidder (Status: Outbid)" as s5
+    state "Emit Socket Event 'newBid'" as s6
+    state "Send Alert to Former Highest" as s7
+    state "Return Error 'Invalid Bid'" as s8
+
+    [*] --> s1
+    s1 --> s2 : REST/WS Request
+    s2 --> s3 
+    s3 --> s4 : Yes (Validation Success)
+    s3 --> s8 : No (Validation Fail)
+    s4 --> s5
+    s5 --> s6
+    s6 --> s7
+    s7 --> [*]
+    s8 --> [*]

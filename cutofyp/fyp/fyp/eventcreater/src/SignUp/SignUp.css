@@ -1,0 +1,73 @@
+/* SignUp.css */
+.sign-up-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    font-family: 'Arial', sans-serif;
+  }
+  
+  .sign-up-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    padding: 2rem;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+  }
+  
+  .sign-up-title {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+  }
+  
+  .sign-up-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .sign-up-label {
+    font-size: 1rem;
+    color: #555;
+    text-align: left;
+  }
+  
+  .sign-up-input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  
+  .sign-up-input:focus {
+    border-color: #ff7e5f;
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 126, 95, 0.5);
+  }
+  
+  .sign-up-button {
+    background: #ff7e5f;
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .sign-up-button:hover {
+    background: #e55d42;
+  }
+  
+  .sign-up-message {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #e74c3c;
+  }
+  

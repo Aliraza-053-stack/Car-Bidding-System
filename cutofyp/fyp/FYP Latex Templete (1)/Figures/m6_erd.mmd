@@ -1,0 +1,20 @@
+erDiagram
+    ADMIN_LOG {
+        string log_id PK
+        string admin_id FK
+        string ActionType "Approve | Reject | Suspend | Resolve"
+        string TargetID "VehicleID or UserID"
+        string Reason
+        timestamp ActionDate
+    }
+
+    DISPUTE_TICKET {
+        string ticket_id PK
+        string transaction_id FK
+        string raised_by FK
+        string status "Open | Resolved"
+        string resolution_notes
+    }
+
+    USER ||--o{ ADMIN_LOG : generates
+    TRANSACTION ||--o| DISPUTE_TICKET : has

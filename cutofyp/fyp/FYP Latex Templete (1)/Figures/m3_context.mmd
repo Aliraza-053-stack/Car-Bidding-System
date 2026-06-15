@@ -1,0 +1,10 @@
+flowchart TD
+    Buyer((Buyer))
+    
+    System((3.0 Search & Browse Module))
+    
+    Buyer -- Filter Constraints (Price, Year, Make) --> System
+    System -- Paginated List of Vehicles --> Buyer
+    
+    Buyer -- Selection (Vehicle ID) --> System
+    System -- Detailed Profile + Active Bids --> Buyer

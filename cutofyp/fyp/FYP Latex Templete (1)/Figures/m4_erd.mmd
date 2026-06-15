@@ -1,0 +1,12 @@
+erDiagram
+    BID {
+        string bid_id PK
+        string vehicle_id FK
+        string user_id FK
+        int BidAmount
+        timestamp TimePlaced
+        string Status "Active | Outbid | Winner"
+    }
+
+    VEHICLE ||--o{ BID : receives
+    USER ||--o{ BID : places

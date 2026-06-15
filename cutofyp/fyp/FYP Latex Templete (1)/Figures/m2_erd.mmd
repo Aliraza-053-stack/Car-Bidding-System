@@ -1,0 +1,23 @@
+erDiagram
+    VEHICLE {
+        string vehicle_id PK
+        string seller_id FK
+        string Make
+        string Model
+        int Year
+        string Condition
+        int Mileage
+        int MinimumBid
+        int InstantBuyPrice
+        string Status "Draft | Active | Closed"
+        timestamp AuctionEnd
+    }
+    
+    VEHICLE_IMAGE {
+        string image_id PK
+        string vehicle_id FK
+        string URL
+        boolean isPrimary
+    }
+
+    VEHICLE ||--o{ VEHICLE_IMAGE : contains

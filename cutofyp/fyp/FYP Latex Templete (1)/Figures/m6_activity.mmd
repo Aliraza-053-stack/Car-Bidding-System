@@ -1,0 +1,20 @@
+stateDiagram-v2
+    state "Admin Accesses Dashboard" as s1
+    state "Fetch Pending Approvals" as s2
+    state "Admin Reviews Content (Images, Texts)" as s3
+    state "Decision: Approve or Reject?" as s4
+    state "Update Vehicle DB (Status: Active)" as s5
+    state "Update Vehicle DB (Status: Rejected) + Reason" as s6
+    state "Log Action in Admin_Logs" as s7
+    state "Notify Seller via Email" as s8
+
+    [*] --> s1
+    s1 --> s2 
+    s2 --> s3 
+    s3 --> s4 
+    s4 --> s5 : Approve
+    s4 --> s6 : Reject
+    s5 --> s7
+    s6 --> s7
+    s7 --> s8
+    s8 --> [*]

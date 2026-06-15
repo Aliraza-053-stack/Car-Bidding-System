@@ -1,0 +1,22 @@
+erDiagram
+    NOTIFICATION {
+        string notification_id PK
+        string user_id FK
+        string Title
+        string Message
+        string Type "Alert | Info | Warning"
+        boolean IsRead
+        timestamp CreatedAt
+    }
+    
+    ACTIVITY_LOG {
+        string log_id PK
+        string user_id FK
+        string action_type
+        string ip_address
+        string device_info
+        timestamp logged_at
+    }
+
+    USER ||--o{ NOTIFICATION : receives
+    USER ||--o{ ACTIVITY_LOG : performs

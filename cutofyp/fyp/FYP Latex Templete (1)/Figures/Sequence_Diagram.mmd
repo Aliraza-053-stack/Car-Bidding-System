@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant Buyer
+    participant Frontend
+    participant Backend
+    participant Database
+    
+    Buyer->>Frontend: Clicks "Place Bid" ($5000)
+    Frontend->>Backend: POST /api/bids (VehicleID, BuyerID, $5000)
+    Backend->>Database: Fetch current highest bid
+    Database-->>Backend: Current highest: $4500
+    Backend->>Backend: Validate ($5000 > $4500)
+    Backend->>Database: Save new bid
+    Database-->>Backend: Success
+    Backend-->>Frontend: 200 OK (Bid Placed)
+    Backend->>Frontend: WebSocket Broadcast: New Highest Bid $5000
+    Frontend-->>Buyer: Show Success Notification & Update UI

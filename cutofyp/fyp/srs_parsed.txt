@@ -1,0 +1,812 @@
+COMSATSUniversityIslamabad
+PeerMurad,Vehari,Pakistan
+SoftwareRequirenment
+Specification
+(SRS)
+For
+Carbidding
+Version1.0
+By
+AliRazaFA22-BSE-053/VHR
+AliRazaFA22-BSE-062/VHR
+Supervisor
+Mr.Alisultan
+BachelorofScienceinSoftwareEngineering(2022-2026)
+
+
+1RevisionHistory
+ApplicationEvaluationHistory
+Comments
+
+2Supervisedby
+Mr.AliSultan
+
+3TableofContents
+1.INTRODUCTION...................................................................................................4
+1.1Purpose......................................................................................................................5
+1.2Scope........................................................................................................................5
+1.3UserRegistration&Login........................................................................................6
+1.4Ratings&Feedback..................................................................................................6
+2.OverallDescription..................................................................................................7
+2.1ProductPerspective.................................................................................................7
+2.2OperatingEnvironment:.........................................................................................8
+2.3Constraints...............................................................................................................8
+3.RequirmentIdentifyingTechnique......................................................................10
+3.1UseCaseDiagram.................................................................................................10
+3.2UseCaseDescription.............................................................................................11
+4.SpecificRequirements...........................................................................................16
+4.1FunctionalRequirements.......................................................................................16
+4.1.1UserManagement...............................................................................................16
+4.1.2VehicleSearchandBrowsing.............................................................................17
+4.1.3BiddingManagement.........................................................................................18
+4.1.4Non-functionalRequirements..............................................................................24
+4.1.5PerformanceRequirements..................................................................................24
+4.1.6SafetyandSecurityRequirements......................................................................25
+4.1.7SafetyRequirements(AdaptedforVehicleBidding)..........................................25
+4.1.8SecurityRequirements(UpdatedforCarBiddingPlatform).............................25
+4.1.9Reliability&AvailabilityRequirements(addedbecauseusefulforCarBidding)26
+5.QualityAttributes...................................................................................................26
+6.ExternalInterfaceRequirements.........................................................................27
+6.1UserInterface.........................................................................................................27
+6.2HardwareInterface................................................................................................28
+6.3SoftwareInterface..................................................................................................28
+6.4CommunicationInterface......................................................................................30
+7.Ganntchart............................................................................................................31
+8.References...............................................................................................................32
+
+41.INTRODUCTION
+TheVehicleBiddingAppisamodern,web-basedplatformdesignedtorevolutionize
+thewayindividualsandvendorsbuyandsellvehicles.Traditionalvehicletrading
+processesofteninvolveseveralchallengessuchaslimitedbuyerreach,lackof
+transparencyinpricing,manualnegotiation,safetyconcernsduringpayments,and
+difficultyincomparingmultipleoffers.TheVehicleBiddingAppaddressesthese
+issuesbyofferingadigitalmarketplacewheresellerscanpostvehiclelistingsand
+buyerscanparticipateinreal-time,competitivebidding.
+Thissystemtransformsthetraditionalvehicletradingmodelbyintroducinga
+structuredandtransparentonlinemechanism.Sellersareempoweredtoreachalarger
+audiencebeyondlocalboundaries,whilebuyersgainaccesstomultipleoptionsthat
+matchtheirrequirements.Theplatformsupportsdetailedlistingsthatincludevehicle
+specifications,condition,year,mileage,andimages,enablinguserstomakeinformed
+decisions.
+OneofthecorestrengthsoftheVehicleBiddingAppisitsdynamicreal-timebidding
+engine,whichallowsbuyerstoplacebidsinstantlyandviewcompetingoffersasthey
+occur.Thiscreatesafair,competitiveenvironmentwherevehiclesachievemarket-
+drivenpricing.Toaccommodateurgentbuyers,anInstantBuyfeatureisintegrated,
+enablingthemtopurchasethevehicleimmediatelyatafixedpricesetbytheseller.
+Theplatformisbuiltusingamoderntechnologystack—ReactJSandReactNative
+fortheuserinterface,Node.jsandExpress.jsforbackendservices,andMongoDBfor
+datastorage.Thesetechnologiesensurehighperformance,scalability,easeof
+maintenance,andtheabilitytosupportthousandsofconcurrentusers.Theapplication
+isdesignedtobefullyresponsive,makingitaccessibleondesktops,laptops,tablets,
+andsmartphoneswithaconsistentanduser-friendlyexperience.
+
+51.1Purpose
+TheprimarypurposeoftheVehicleBiddingAppistocreateasecure,transparent,
+andefficientdigitalecosystemthattransformsthetraditionalprocessofbuyingand
+sellingvehicles.Thesystemaimstoeliminatethelimitationsofphysicalvehicle
+marketsbyofferinganonlineplatformwheresellerscanshowcasetheirvehiclesand
+buyerscanparticipateinreal-timebiddingorpurchaseinstantlyatafixedprice.
+Theplatformisdesignedtostreamlinethevehicletradingcycle,ensuringthatboth
+buyersandsellersexperienceconvenience,fairness,andtrustthroughoutthe
+transaction.Byintegratingmoderntechnologies,theVehicleBiddingAppservesasa
+centralizedsolutionthatenhancesaccessibility,protectsusers,improvesprice
+transparency,andautomatesthenegotiationprocessthroughcompetitivebidding.
+1.2Scope
+TheVehicleBiddingAppisacomprehensive,web-basedsystemdesignedtoprovide
+anend-to-endsolutionforbuyingandsellingvehiclesthroughcompetitiveonline
+bidding.Thescopeofthissystemdefineswhattheapplicationwillinclude,howit
+willfunction,andwhatelementsfalloutsideitsoperationalboundary.Thegoalisto
+deliveraplatformthatensurestransparency,efficiency,andsecuritythroughoutthe
+vehicletradingprocess.
+IncludedinScope:
+Listing(Sellers)
+Sellerscanaddvehicleswithdetails(model,year,mileage,condition,photos)
+SetminimumbidpriceandInstantBuyprice.
+Managelistings(edit/remove).
+2.Real-TimeBidding
+Buyerscanplacebidsonactivevehicles.
+Systemupdatesbidsinstantly.
+Alertswhensomeoneplacesahigherbid.
+Biddingauto-closesattheendtime.
+3.InstantBuyOption
+
+6Buyerscanpurchaseavehicleinstantlyatafixedprice.
+Skipsthebiddingprocesscompletely.
+4.UserRegistration&Login
+Emailverification.
+Securepasswordencryption.
+Role-basedaccess(Buyer/Seller/Admin).
+5.PaymentGateway(Escrow)
+Safeonlinepayments.
+Paymenthelduntiltransactionconfirmation.
+Refundoptionindisputes.
+6.Ratings&Feedback
+Buyerscanratesellersafterpurchase.
+Reviewshelpmaintaintrust.
+Ratingsshownonsellerprofiles.
+7.AdminPanel
+Adminmanagesusersandvehiclelistings.
+Handlescomplaintsanddisputes.
+Monitorstransactionsandsuspiciousactivities.
+8.Notifications
+Alertsforbids,outbid,purchase,andconfirmations.
+Emailnotificationsforaccountandtransactionupdates.
+9.ResponsiveInterface
+Worksonmobile,tablet,laptop,anddesktop.
+Sameexperienceacrossdevices.
+
+72.OverallDescription
+TheVehicleBiddingAppisanonlineplatformthatallowsuserstobuyandsell
+vehiclesthroughreal-timebiddingandinstantpurchase.Thesystemprovidesa
+transparentandsecureenvironmentwheresellerscanlisttheirvehiclesandbuyers
+canplacecompetitivebids.Theappaimstomakethevehicletradingprocesseasier,
+faster,andsaferbyusingmoderntechnologiesandautomatedfeatures.
+Theapplicationworksonallmajordevicesandbrowsers,offeringaresponsive
+interfaceformobileanddesktopusers.Real-timedataupdatesensurethatbidding,
+notifications,andlistingchangesappearimmediately.Overall,theappprovidesa
+fullydigitalsolutionforvehicletradingwithoutphysicalinvolvement,makingthe
+processconvenientandreliableforeveryone.
+Sellerscanlistvehicleswithdetailsandimages.
+Buyerscanbrowsevehicles,placebids,andpurchaseinstantly.
+Adminscanmanageallactivitiesfromthebackend.
+Sinceitisawebsite,allfeaturesareaccessibledirectlythroughabrowseronlaptops,
+desktops,tablets,ormobiledevices—noapplicationdownloadisrequired.The
+systemensuressmoothperformance,real-timebiddingupdates,secureauthentication,
+andsafeonlinepaymentprocessingthroughanintegratedpaymentgateway.
+2.1ProductPerspective(ForWebsite)
+TheVehicleBiddingsystemisaweb-basedplatform,functioningasanonline
+marketplace.Thewebsiteoperatesindependentlyontheinternetanddoesnotrelyon
+anyexistingsystem.
+Thesystemincludes:
+UserModule:Registration,login,profilecreation.
+SellerModule:Vehiclelisting,pricesetup,managepostings.
+BuyerModule:Browsevehicles,bid,instantbuy.
+
+82.2OperatingEnvironment:
+TheVehicleBiddingWebsiterunsonanydevicewithawebbrowser.
+Itdoesnotrequireanyappdownload.
+SupportedDevices
+DesktoP
+Laptop
+Tablet
+Mobile
+SupportedOS
+WindowS
+macOS
+Linux
+Android
+iOS
+SupportedBrowsers
+GoogleChrome
+Firefox
+Edge
+ServerRequirements
+Node.js+Expresswebserver
+MongoDBdatabaseserver
+SSLcertificate(HTTPS)
+BrowserwithJavaScriptenabled
+2.3Constraints
+TechnicalConstraints
+
+9Mustrunonmodernwebbrowsers.
+Real-timebiddingrequiresWebSocketsorsimilartechnology.
+Slowinternetmayaffectliveupdates.
+PerformanceConstraints
+Vehiclepagesshouldloadquickly.
+Biddingupdatesshouldoccurwithinfewseconds.
+SecurityConstraints
+HTTPSmustbeusedforsecurebrowsing.
+Userpasswordsmustbeencrypted.
+Paymentprocessingmustmeetsecuritystandards.
+OperationalConstraints
+Websiterequirescontinuousinternetconnection.
+Websitemusthave24/7serveruptime.
+UserConstraints
+Onlyregistereduserscanbidorbuy.
+Usersmustprovidecorrectinformation.
+
+103.RequirmentIdentifyingTechnique
+3.1UseCaseDiagram
+
+
+113.2UseCaseDescription
+USECASE1:REGISTERACCOUNT
+UseCaseIDUC-01
+Use Case
+NameRegisterAccount
+Actors Buyer,Seller
+DescriptionThisusecaseallowsanewbuyerorsellertocreateanaccounton
+theVehicleBiddingWebsitetoaccessbidding,listing,and
+marketplacefeatures.
+Trigger Theuserselectsthe“Register”optiononthewebsite.
+PreconditionsTheusermustnotalreadyberegisteredinthesystem.
+PostconditionsAnewbuyerorselleraccountiscreatedandstoredinthesystem
+database.
+NormalFlow1.Theuseropenstheregistrationpage.
+2.Thesystemdisplaystheregistrationform.
+3.Theuserentersrequireddetails(name,email,password,
+role).
+4.Thesystemvalidatesallenteredinformation.
+5.Thesystemcreatesanewaccountinthedatabase.
+6.Aconfirmation/verificationmessageisdisplayed.
+Alternative
+FlowInvalidorincompletedataentered.
+Systemshowsanerrormessageandaskstheusertocorrectthe
+information.
+ExceptionsEnteredemailalreadyexists.
+Server/databasefailurewhilesavinguserdata.
+Business
+Rules·Emailmustbeunique.
+·Passwordmustmeetsecuritypolicy(minimumlength,special
+characters).
+·Usermustverifyemailforaccountactivation.
+
+12USECASE2:LOGIN
+UseCaseIDUC-02
+Use Case
+NameLogin
+Actors Buyer,Seller,Admin
+DescriptionThisusecaseallowsaregisteredusertologintotheVehicle
+BiddingWebsiteusingvalidcredentials.
+Trigger Theuserclicksthe“Login”button.
+PreconditionsTheusermusthavealreadyaregisteredaccount.
+PostconditionsUserisauthenticatedandredirectedtotheirrespectivedashboard.
+NormalFlow·Theuserentersemailandpassword.
+·Systemverifieslogincredentials.
+·Userissuccessfullyloggedintothesystem.
+Alternative
+FlowIncorrectpassword.
+Systempromptstheusertore-enterthepassword.
+Exceptions·Accountlockedaftermultiplefailedattempts.
+·Systemtemporarilyunavailable.
+Business
+Rules·Systemmustrecordallloginattempts.
+·Admincanblocksuspiciousaccounts.
+USECASE3:BROWSE/SEARCHVEHICLES
+UseCaseID UC-03
+UseCaseName Browse/SearchVehicles
+Actors Buyer
+DescriptionAllowsbuyerstobrowseorsearch
+vehiclesusingkeywords/filters.
+TriggerUserentersasearchtermorselects
+filters.
+Preconditions Vehiclesmustexistindatabase.
+
+13Postconditions Listofmatchingvehiclesdisplayed.
+NormalFlow1.Userenterskeywordorfilter.
+2.Systemretrievesresults.
+3.Systemdisplaysmatchedvehicles.
+AlternativeFlowNoresultsSystemshows“Noresults
+found.”
+Exceptions Databasenotresponding.
+USECASE4:VIEWVEHICLEDETAILS
+UseCaseID UC-04
+UseCaseName ViewVehicleDetails
+Actors Buyer
+DescriptionAllowsbuyerstoviewfullvehicle
+information&images.
+Trigger Userclicksonalisting.
+Preconditions Vehiclemustexistandbeactive.
+Postconditions Vehicledetailsdisplayed.
+NormalFlow1.Userselectsavehicle.
+2.Systemloadsdetails.
+3.Pageisdisplayed.
+AlternativeFlowSomedetailsmissingOnlyavailableinfo
+shown.
+Exceptions Vehicledeletedbyadmin/seller.
+BusinessRules Vehicleinformationmustbeaccurate.
+USECASE5:PLACEBID
+UseCaseID UC-05
+UseCaseName PlaceBid
+Actors Buyer
+Description Buyersubmitsabidonavehicle.
+Trigger Buyerclicks“PlaceBid.”
+
+14PreconditionsBuyermustbeloggedin.Vehiclemustbe
+active.
+Postconditions Bidisrecorded&highestbidupdated.
+NormalFlow1.Buyerentersbidamount.
+2.Systemcompareswithhighestbid.
+3.Ifvalid,bidsaved.
+4.Highestbidupdatedinreal-time.
+AlternativeFlow BidtoolowSystemrejects.
+ExceptionsBiddingperiodended.Serverupdate
+error.
+BusinessRulesBidmustbehigherthancurrenthighest
+bid.
+USECASE6—INSTANTBUY
+UseCaseID UC-06
+UseCaseName InstantBuy
+Actors Buyer
+DescriptionAllowsbuyertoinstantlypurchasea
+vehicleatfixedprice.
+Trigger Buyerclicks“InstantBuy.”
+Preconditions InstantBuypricemustexist.
+PostconditionsVehicleisreservedforbuyer;payment
+starts.
+NormalFlow1.BuyerclicksInstantBuy.
+2.Systemchecksavailability.
+3.Vehiclelockedforbuyer.
+4.Redirecttopayment.
+AlternativeFlowVehiclealreadybought Show
+unavailablemessage.
+Exceptions Paymentgatewayerror.
+BusinessRulesOnceclicked,listingmustbelockedfor
+thatbuyer.
+
+15USECASE7SELLERADDVEHICLELISTING
+UseCaseID UC-07
+UseCaseName AddVehicleListing
+Actors Seller
+DescriptionSelleraddsnewvehicledetails&images
+tolistforbidding.
+Trigger Sellerclicks“AddVehicle.”
+Preconditions Sellermustbeloggedin.
+Postconditions Listingsaved&sentforadminapproval.
+NormalFlow1.Sellerentersvehicledetails.
+2.Uploadsimages.
+3.Systemvalidates.
+4.Listingsaved.
+5.Adminreviews.
+AlternativeFlow MissingdataSystemaskscorrection.
+Exceptions Imageuploadfailure.
+BusinessRules Sellermustfollowlistingrules.
+USECASE8:ADMINMANAGEUSERS
+UseCaseID UC-08
+UseCaseName ManageUsers
+Actors Admin
+Description Adminmanagesalluseraccounts.
+Trigger Adminselects“ManageUsers.”
+Preconditions Adminmustbeloggedin.
+Postconditions Selecteduserrecordupdated.
+NormalFlow1.Adminviewsusers.
+2.Selectsauser.
+3.Update/disableuser.
+4.Systemsaveschanges.
+AlternativeFlow Usernotfound.
+Exceptions Databaseupdateerror.
+BusinessRules Adminactionsfollowsitepolicies.
+
+164.SpecificRequirements
+ThespecificrequirementsdefineindetailhowtheVehicleBiddingWebsitewill
+function.Theserequirementsexplainallsystembehaviors,rules,inputs,outputs,
+validations,andsystemconstraints.
+4.1FunctionalRequirements
+ThissectiondetailsthespecificfunctionalitiesofVehicleBiddingWebsite
+categorizedbyfunctionalareas:
+4.1.1UserManagement
+Description
+Thismodulemanagesalluser-relatedoperationssuchasregistration,login,profile
+management,andsecuredatahandling.Itensuresthatonlylegitimatebuyersand
+sellerscanaccessthebiddingplatform.
+Italsoprovidesarole-basedaccessmechanismsothatBuyers,Sellers,andAdmins
+havedifferentsystemcapabilities.
+KeyFeatures:
+4.1.2UserRegistration&Login
+Buyersandsellerscancreateaccounts.
+Passwordsaresecurelyhashedbeforestorage.
+Email/SMSverificationisrequiredforaccountactivation.
+Roleselection(Buyer/Seller)duringregistration.
+4.1.3ProfileManagement
+Userscanupdatetheirpersonalinformation(name,email,address,contact
+number).
+Sellerscanmanagetheirshowroom/vehiclelistingdetails.
+Userscanupdatepreferencessuchasnotificationsettingsorbiddingalerts.
+4.1.4SecurityFeatures
+Passwordencryptionandsecureloginsessions.
+
+17Userdatastoredsecurelyfollowingprivacyanddataprotectionstandards.
+Admincansuspendorblockaccountsincaseoffraudorsuspiciousactivity.
+4.1.5AccountVerification
+Newsellersmayrequireadditionalverificationbeforelistingvehicles.
+Buyersmustconfirmidentitybeforeparticipatinginpaidbidding.
+2:VehicleSearchandBrowsing(ChangedFromProductSearch)
+Description
+Thismoduleallowsbuyerstobrowseandsearchavailablevehiclelistings.Itensures
+userscanquicklyfindvehiclesoftheirinterestusingadvancedsearchfiltersand
+categories.
+KeyFeatures
+User-FriendlySearchBar
+Searchusingkeywordssuchas“HondaCivic”,“ToyotaCorolla”,“SUV”,etc.
+Filtersby:
+Vehiclemake&model
+Manufacturingyear
+Pricerange
+Mileage
+Condition(New/Used)
+Bodytype(Sedan,Hatchback,SUV)
+AdvancedSearch
+Registrationnumber
+Modelyear
+Enginesize
+Transmissiontype
+
+18Sellername
+DetailedVehicleListings
+Eachlistingincludes:
+High-qualityimages
+Specifications(year,engine,mileage,owner,etc.)
+Pricing(MinimumBid&InstantBuyprice)
+Sellerdetailsandrating
+Biddinghistorypreview
+CategoryNavigation
+Carsarrangedintocategories:
+SportsCars
+SUVs
+Sedans
+LuxuryCars
+ElectricVehicles
+UsedVehicles
+Thismakesbrowsingeasyanduser-friendly.
+3:BiddingManagement(ReplacesShoppingCart)
+Description
+Thismodulehandlesthefullbiddingprocessfromplacingabidtoupdatingthe
+highestbidandnotifyingusers.Insteadofaddingitemstoacart(shoppingsystem),
+buyersplacebidsonvehicles.
+KeyFeatures:
+PlaceBid
+Buyerscansubmitabidhigherthanthecurrenthighestbid.
+Systemvalidatesbidamountbeforeacceptingit.
+UpdateBid
+
+19Buyerscanincreasetheirbidwhilebiddingisopen.
+Real-TimeBidUpdates
+Highestbidupdatesinstantlyforallusers.
+Correspondingalertssenttoallparticipatingbuyers.
+BidNotifications
+Outbidalerts
+Auctionclosingsoon
+Auctionended
+Winningbidconfirmation
+InstantBuyFeature
+Buyerscanbypassbiddinganddirectlybuyatafixedprice.
+Systemlocksthevehicleimmediatelyforthatbuyer.
+FunctionalRequirement:
+FR-01:UserRegistration
+RequirementID FR-01
+RequirementDescriptionThesystemshallallownewusers(buyers
+andsellers)toregisterbyproviding
+requiredpersonalinformation.
+InputsName,Email,Password,PhoneNumber,
+UserType(Buyer/Seller).
+OutputsSuccessfulregistrationconfirmation
+message.
+Preconditions Usermustnotalreadyexistinthesystem.
+PostconditionsAnewuseraccountiscreatedandstored
+inthedatabase.
+RelatedUseCase(s) UC-01RegisterAccount
+
+20FR-02:UserLogin
+RequirementID FR-02
+RequirementDescriptionThesystemshallauthenticateusersby
+verifyinglogincredentials.
+Inputs Email,Password.
+OutputsAccesstouserdashboardorerror
+message.
+Preconditions Usermustberegisteredinthesystem.
+PostconditionsTheuserissuccessfullyloggedintothe
+system.
+RelatedUseCase(s) UC-02Login
+FR-03:BrowseVehicleListings
+RequirementID FR-03
+RequirementDescriptionThesystemshallallowbuyerstobrowse
+allactivevehiclelistingsavailablefor
+bidding.
+InputsOptional:Category,Make,Model,
+Budgetrange.
+Outputs Displayofavailablevehiclelistings.
+Preconditions Vehiclelistingsmustexistinthesystem.
+PostconditionsVehiclelistingsaredisplayedtothe
+buyer.
+RelatedUseCase(s) UC-03Browse/SearchVehicles
+FR-04:SearchVehicles
+RequirementID FR-04
+RequirementDescriptionThesystemshallallowbuyerstosearch
+forvehiclesusingkeywordsorfilters.
+InputsSearchkeywords,filtercriteria(make,
+model,year,mileage,pricerange).
+Outputs Listofmatchingvehicles.
+Preconditions Vehicledatamustbeavailableinthe
+
+21database.
+Postconditions Searchresultsaredisplayed.
+RelatedUseCase(s) UC-03Browse/SearchVehicles
+FR-05:ViewVehicleDetails
+RequirementID FR-05
+RequirementDescriptionThesystemshallprovidecomplete
+vehicledetailswhenselectedbythe
+buyer.
+Inputs Vehicleselection(VehicleID).
+OutputsDisplayofdetailedvehicleinformation
+includingphotos,specs,andbidding
+details.
+Preconditions Vehiclemustexistinthesystem.
+PostconditionsVehicledetailspageisshowntothe
+buyer.
+RelatedUseCase(s) UC-04ViewVehicleDetails
+FR-06:PlaceBid(ReplacesAddtoCart)
+RequirementID FR-06
+RequirementDescriptionThesystemshallallowbuyerstoplacea
+bidonalistedvehicle.
+Inputs Bidamount,VehicleID.
+Outputs Confirmationofplacedbid.
+Preconditions Vehiclemustbeactiveforbidding.
+PostconditionsBidisstoredinthesystemandhighest
+bidisupdated.
+RelatedUseCase(s) UC-05PlaceBid
+FR-07:InstantBuy(ReplacesCheckout)
+RequirementID FR-07
+RequirementDescriptionThesystemshallallowbuyerstoinstantly
+purchaseavehicleattheseller-defined
+price.
+
+22Inputs VehicleID,Userconfirmation.
+OutputsInstantBuyconfirmationandpayment
+page.
+PreconditionsVehiclemusthaveanInstantBuyprice
+setbyseller.
+PostconditionsVehicleisreservedforthebuyerpending
+payment.
+RelatedUseCase(s) UC-06InstantBuy&Payment
+FR-08:PaymentProcessing
+RequirementID FR-08
+RequirementDescriptionThesystemshallprocesspaymentsfor
+winningbidsorInstantBuythrougha
+securepaymentgateway.
+Inputs Paymentmethod,paymentdetails.
+Outputs Paymentsuccess/failurenotification.
+Preconditions Validpaymentdetailsmustbeprovided.
+PostconditionsSuccessfulpaymentcompletesthe
+transactionandupdatesorderstatus.
+RelatedUseCase(s) UC-06InstantBuy&Payment
+FR-09:BidHistory&Notifications
+RequirementID FR-09
+RequirementDescriptionThesystemshalldisplaybidhistoryand
+sendnotificationsrelatedtobidding
+updates.
+Inputs UserID(tofetchuser-specificbiddata).
+OutputsBidhistory,alertsforoutbid/win/auction
+end.
+Preconditions Usermusthaveplacedatleastonebid.
+Postconditions Updatedbiddataisdisplayedtouser.
+RelatedUseCase(s) UC-07BidNotificationSystem
+
+23FR-10:SellerAddVehicleListing
+RequirementID FR-10
+RequirementDescriptionThesystemshallallowsellerstoadd
+vehiclesforbiddingbyenteringvehicle
+detailsanduploadingimages.
+InputsVehiclename,model,year,price,images,
+condition,minimumbid.
+Outputs Vehiclelistingaddedconfirmation.
+Preconditions Sellermustbeloggedin.
+PostconditionsVehiclebecomesavailabletobuyersafter
+adminapproval.
+RelatedUseCase(s) UC-08AddVehicleListing
+FR-11:AdminManageUsers
+RequirementID FR-11
+RequirementDescriptionThesystemshallallowadmintoview,
+modify,disable,ordeletebuyerandseller
+accounts.
+InputsUserID,updateddetails,oraction
+(block/delete).
+Outputs Updateduseraccountstatus.
+Preconditions Adminmustbeauthenticated.
+Postconditions Useraccountissuccessfullyupdated.
+RelatedUseCase(s) UC-09ManageUsers
+
+24Non-functionalRequirements
+1.PerformanceRequirements
+CarBiddingPlatformPerformance
+Requirement:Anymajorusertransactionsuchassearchingvehicles,placingabid,
+viewingbidupdates,andexecutinganInstantBuyshouldbecompletedwithin10
+seconds.
+Reason:Buyersexpectreal-timeresponsivenessduringauctions.Asecondmaximum
+responsetimeensuressmoothbidding,preventsuserfrustration,andimprovesoverall
+systemusability.
+Real-TimeBiddingEnginePerformance
+Requirement:Real-timebiddingupdates(highestbidchange,outbidnotification,
+newbidacceptance)mustreflectontheplatformwithin3seconds.
+Reason:Inliveauctions,everysecondimpactsdecision-making.Fastupdate
+speedensuresfairness,accuracy,andcompetitivebiddingactivity.
+SellerDashboardPerformance
+Requirement:LoadingtheSellerDashboardincludingvehiclelistings,bid
+analytics,andbuyeractivityshouldnotexceed8seconds.
+Reason:Sellersneedquickaccesstomanagetheirlistings,trackbids,and
+analyzeinterest.Fastloadingimprovessellerefficiencyandengagement
+AdminPanelPerformance
+Requirement:Admintools(usermanagement,listingverification,frauddetection
+logs)mustloadwithinseconds.
+Reason:Adminsrequireefficientaccesstomaintainplatformintegrityand
+security.
+
+252.SafetyandSecurityRequirements
+2.1SafetyRequirements)
+Thesystemmustensurethatvehicledetails,especiallysafety-relatedinformation(e.g.,
+accidenthistory,condition,verification),aredisplayedaccuratelytoprotectbuyers.
+Thebiddingmechanismmustpreventmanipulation:
+Nosystem-generatedorfakebids.
+Nosellerself-bidding(“shillbidding”).
+DuringInstantBuyandfinalpurchasesteps,atwo-stepconfirmationisrequiredto
+preventaccidentalpurchases.
+Example:
+1.“Areyousureyouwanttobuythisvehicle?”
+2.“ConfirmPurchase”button.
+Vehiclelistingsflaggedaspotentiallyunsafe,scam-related,orfraudulentmustbe
+automaticallyhiddenuntilreviewedbytheAdmin.
+Systemmustmonitorunusualbiddingbehaviorandnotifyadminforsafetychecks.
+2.2SecurityRequirements
+Alluserdatamustbeencryptedduringtransmission(usingHTTPS/TLS).
+UserauthenticationforBuyers,Sellers,andAdminsmustbesecure.
+SellersandAdminsmustuseMulti-FactorAuthentication(MFA).
+Bidvalues,paymentinformation,andtransactionlogsmustbestoredsecurely
+withencryptionatrest.
+Role-BasedAccessControl(RBAC)mustbeenforcedtopreventunauthorized
+featureaccess.
+Selleridentityinformationmustfollowdataprotectionandprivacyregulations
+(GDPR-styleorlocalcompliance).
+Thesystemmustlog:
+
+26Allloginattempts
+Bidsplaced
+Payments
+Listingmodifications
+Adminactions
+SQLinjection,cross-sitescripting(XSS),andothercommonsecurityvulnerabilities
+mustbepreventedusingstandardsecuritymeasures.
+Sessiontimeoutmustoccurafteraperiodofinactivitytopreventmisuse.
+3Reliability&AvailabilityRequirements
+Platformmustmaintain99%uptime,especiallyduringpeakbiddinghours.
+Backupofbiddingdataanduseraccountsmustbetakendaily.
+Biddinghistorymustneverbelost;systemmustmaintaindataintegrityeven
+underhighload.
+Incaseofserverfailureinthemiddleofanauction,thesystemmust:
+Pausetheauctionautomatically
+Restorebiddingstateafterrecovery
+5.QualityAttributes
+Thesystemshallbecapableofhandlingreal-timebidding,highuseractivity,and
+quickresponseswithoutperformanceissues.
+PerformanceRequirements
+Allmajorwebpages(home,listings,vehicledetails,biddingpage)shallload
+within3–5secondsundernormalnetworkconditions.
+Thesystemshallsupportatleast500concurrentusers,especiallyduringpeak
+biddinghours,withoutperformancedegradation.
+Vehiclesearchoperationsshallreturnresultswithin3secondsonaverage.
+Biddingupdates(newhighestbid,outbidnotifications)mustbereflectedonall
+userscreenswithin2–3seconds.
+
+27InstantBuyorpaymentconfirmationshallbecompletedwithin10seconds.
+Databaserequests(userlogin,vehicleretrieval,bidupdates)shallprocesswithin
+2seconds.
+Systemuptimeshallbemaintainedat99%toensurecontinuousbidding
+availability.
+Thesystemshallrecoverfromcrashes,serverfailures,orrestartswithin60
+seconds,restoringbiddingstatewithoutdataloss.
+6.ExternalInterfaceRequirements
+6.1UserInterface
+Thesystemshallprovideanintuitiveanduser-friendlyinterfaceforbuyers,sellers,
+andadministrators.
+UpdatedRequirementsforCarBidding
+Theinterfaceshallmaintainaconsistentlayout,theme,andcolorscheme
+acrossallmodulesincludingbrowsing,bidding,listing,andadminfunctions.
+Buttons,forms,menus,andiconsshallbeclearlyvisible,properlylabeled,and
+easilyaccessible.
+Thehomepageshalldisplay:
+Latestvehiclelistings
+Searchbar
+Featuredvehicles
+Categories(SUV,Sedan,Hatchback,etc.)
+Navigationmenu(Login,Register,Listings,MyBids)
+Vehiclelistingpagesshalldisplay:
+High-qualityvehicleimages
+Fullspecifications(model,year,mileage,engine,condition)
+Currenthighestbid
+Minimumbid&InstantBuyprice
+Sellerinformation
+
+28Bidhistorypreview
+Theinterfaceshallberesponsiveandfullyfunctionalon:
+Desktop
+Tablet
+Mobiledevices
+Allerrormessages,confirmations,andauctionnotifications(e.g.,“Youhavebeen
+outbid”,“Auctionendingsoon”)shallbeclear,descriptive,anduser-friendly.
+6.2HardwareInterface
+Thesystemisentirelyweb-basedanddoesnotrequireanyspecialhardware.Users
+canaccesstheplatformthrough:
+Desktopcomputers
+Laptops
+Smartphones
+Tablets
+Theonlyrequirementisthatthedevicemustsupport:
+Amodernwebbrowser
+Anactiveinternetconnection
+Web-basedinteractioncapabilities(forbidding,viewinglistings,uploading
+images)
+6.3SoftwareInterface
+Thesystemshallinteractwiththefollowingsoftwarecomponents:
+WebBrowser
+Supportsallmajorbrowsers:
+
+29GoogleChrome
+MozillaFirefox
+MicrosoftEdge
+DatabaseManagementSystem
+Thesystemshallintegratewithabackenddatabasesuchas:
+MySQL
+PostgreSQL
+MongoDB
+Thedatabaseshallstore:
+Useraccounts
+Vehiclelistings
+Bids
+Transactionhistory
+Notifications
+Logs
+PaymentGateway
+Thesystemshallintegratewithasecurethird-partypaymentAPIfor:
+InstantBuypayments
+Bid-winningpayments
+Transactionverification
+Paymentdatamustbeencryptedandsecurelyprocessed.
+OperatingSystems
+Usersshallbeabletoaccessthesystemthrough:
+Windows
+macOS
+Linux
+
+30Android
+iOS
+SellerManagementPanel
+Sellersshalluseadedicatedmodulefor:
+Addingvehiclelistings
+Uploadingmultipleimages
+Managingbidsreceived
+Editingorremovingvehicleposts
+MonitoringInstantBuyinterest
+6.4CommunicationInterface
+Thesystemshallcommunicateusingstandardwebcommunicationprotocolsand
+methods.
+HTTP/HTTPSProtocols
+AllrequestsandresponsesmustuseHTTPStoensuresecureandencrypted
+communication.
+Databetweenfrontendandbackendmustbeprotectedfromtampering.
+RESTAPIs
+ThesystemshalluseRESTfulAPIcallsfor:
+Userauthentication
+Bidplacement
+Vehiclelistinguploads
+Paymentprocessing
+Adminactions
+Notificationdelivery
+EmailService
+
+31Thesystemshallsendemailsfor:
+Accountverification
+Passwordrecovery
+Outbidalerts
+Bid-winningconfirmation
+Sellerapprovalnotifications
+Paymentconfirmation
+7.Ganntchart
+Ganntchart
+
+328.References
+1.R.Kumar,S.Gupta,andM.Verma,“OnlineVehicleAuctionSystem:Design,
+Implementation,andSecurityChallenges,”InternationalJournalofComputer
+Applications,vol.182,no.45,pp.12–18,2021.
+2.A.PatelandJ.Shah,“AWeb-BasedBiddingandE-MarketplacePlatformfor
+AutomotiveSales,”inProceedingsofthe2020InternationalConferenceon
+SmartComputingandE-BusinessTechnologies(SCET),Dubai,UAE,2020,pp.
+55–62.
+3.H.Al-MaqrashiandL.Al-Harthi,SecureOnlineAuctionSystems:Concepts,
+Technologies,andApplications,2nded.,London,UK:Springer,2019.
+4.OnlineAuctionSystemsandWeb-BasedMarketplaces:Design,Security,and
+Applications,
+1sted.,NewYork,USA:CRCPress,2020.
+5.E-CommerceandDigitalAuctionPlatforms:Architecture,Algorithms,and
+Implementation,
+3rded.,Berlin,Germany:Springer-Verlag,2018.
+
+33
+

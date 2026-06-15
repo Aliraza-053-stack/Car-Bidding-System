@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> Generated : Event Occurs (e.g. Outbid)
+    
+    Generated --> Formatted : Template Applied
+    
+    Formatted --> Queued : Added to Delivery Queue
+    
+    Queued --> Dispatched : Sent to SMTP/Provider
+    Queued --> Failed_Delivery : Provider Error
+    
+    Dispatched --> Delivered : Provider Confirmation
+    Delivered --> Read : User Views Alert Dropdown
+    
+    Read --> [*]
+    Failed_Delivery --> Queued : Retry Logic

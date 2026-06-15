@@ -1,0 +1,336 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHAPTER 5 – SYSTEM IMPLEMENTATION & ALGORITHMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{System Implementation \& Algorithms}
+
+%===========================================================
+\section{Development Environment}
+%===========================================================
+
+The conceptualized design for the Car Bidding System detailed in Chapter 4 was realized using the MERN technology stack consisting of MongoDB, Express.js, ReactJS, and Node.js. 
+
+\begin{table}[h]
+\centering
+\caption{Hardware Requirements (Development & Client)}
+\begin{tabularx}{\textwidth}{|p{4cm}|X|}
+\hline
+\textbf{Component} & \textbf{Minimum Specification} \\ \hline
+Processor & Intel Core i5 or equivalent (Clock speed > 2.0 GHz) \\ \hline
+Memory (RAM) & 8 GB (Development), 4 GB (Client) \\ \hline
+Storage & 500 MB for Application Build, Cloud Storage for Images \\ \hline
+Network & Broadband connection (Stable latency < 200 ms) \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Software Requirements}
+\begin{tabularx}{\textwidth}{|p{4cm}|X|}
+\hline
+\textbf{Component} & \textbf{Requirement} \\ \hline
+Operating System & Windows 10/11, macOS 12+, or Ubuntu 20.04 \\ \hline
+Frontend Framework & React.js 18.x \\ \hline
+Backend Runtime & Node.js 20.x \\ \hline
+Database & MongoDB 7.x \\ \hline
+Browser & Chrome, Firefox, Edge, or Safari (WebSocket enabled) \\ \hline
+IDE & Visual Studio Code \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Frontend:} Built with ReactJS and TailwindCSS to provide a unified, responsive interface across mobile and desktop.
+    \item \textbf{Backend:} Hosted on Node.js/Express.js, providing robust RESTful APIs.
+    \item \textbf{Database:} MongoDB NoSQL document-based structure enabling rapid query and indexing of vehicle records.
+    \item \textbf{Real-Time Communication:} Socket.io facilitates bi-directional instantaneous pushing of new bid prices to concurrent clients.
+\end{itemize}
+
+%===========================================================
+\section{Core System Algorithms}
+%===========================================================
+
+A primary goal of this project was to establish a secure, fair, and high-performance trading environment. This section documents the logical execution of 10 primary algorithms driving the platform's core modules.
+
+%-----------------------------------------------------------
+\subsection{1. User Authentication Algorithm}
+%-----------------------------------------------------------
+This algorithm ensures that only authorized entities can access protected routes by issuing and validating JSON Web Tokens (JWT) during login.
+
+\begin{verbatim}
+Algorithm 1: AuthenticateUser(email, plainTextPassword)
+1: userRecord = DB.Users.findOne({ email: email })
+2: IF userRecord == NULL THEN
+3:     Return ERROR("User not found")
+4: END IF
+5: isMatch = bcrypt.compare(plainTextPassword, userRecord.passwordHash)
+6: IF isMatch == FALSE THEN
+7:     Return ERROR("Invalid credentials")
+8: END IF
+9: token = JWT.sign({ userId: userRecord._id, role: userRecord.role }, SECRET_KEY)
+10: Return SUCCESS(token, userRecord)
+\end{verbatim}
+
+%-----------------------------------------------------------
+\subsection{2. Vehicle Search \& Filtering Algorithm}
+%-----------------------------------------------------------
+Used by Buyers to dynamically whittle down the global auction list using compound indexed MongoDB queries.
+
+\begin{verbatim}
+Algorithm 2: FilterVehicles(make, maxPrice, status)
+1: query = {}
+2: IF status IS NOT NULL THEN
+3:     query.status = status
+4: END IF
+5: IF make IS NOT NULL THEN
+6:     query.make = { $regex: make, $options: 'i' }
+7: END IF
+8: IF maxPrice IS NOT NULL THEN
+9:     query.currentBid = { $lte: maxPrice }
+10: END IF
+11: results = DB.Vehicles.find(query).sort({ auctionEnd: 1 })
+12: Return results
+\end{verbatim}
+
+%-----------------------------------------------------------
+\subsection{3. Real-Time Bidding Validation Algorithm}
+%-----------------------------------------------------------
+This critical algorithm verifies that an incoming bid is strictly greater than the current high bid before committing the financial request to the database.
+
+\begin{verbatim}
+Algorithm 3: ValidateAndPlaceBid(userId, vehicleId, bidAmount)
+1: BEGIN TRANSACTION
+2: vehicle = DB.Vehicles.findOne({ _id: vehicleId })
+3: IF vehicle.status != "Active" OR CurrentTime() > vehicle.auctionEnd THEN
+4:     ABORT TRANSACTION("Auction closed")
+5: END IF
+6: highestBid = DB.Bids.findHighest({ vehicleId: vehicleId })
+7: IF bidAmount <= highestBid.amount THEN
+8:     ABORT TRANSACTION("Bid must be higher than current highest bid")
+9: END IF
+10: DB.Bids.insert({ userId: userId, vehicleId: vehicleId, amount: bidAmount })
+11: DB.Vehicles.updateCurrentHighBid(vehicleId, bidAmount)
+12: COMMIT TRANSACTION
+13: Socket.emitToRoom(vehicleId, "New_Bid", { amount: bidAmount })
+14: Return SUCCESS("Bid placed")
+\end{verbatim}
+
+%-----------------------------------------------------------
+\subsection{4. Instant Buy Atomic Lock Algorithm}
+%-----------------------------------------------------------
+Prevents race conditions where two buyers attempt to "Instant Buy" simultaneously by using atomic database locks.
+
+\begin{verbatim}
+Algorithm 4: LockForInstantBuy(vehicleId, buyerId)
+1: result = DB.Vehicles.findOneAndUpdate(
+2:     { _id: vehicleId, status: "Active" },
+3:     { $set: { status: "Pending_Payment", lockedBy: buyerId } }
+4: )
+5: IF result.modifiedCount == 0 THEN
+6:     Return ERROR("Vehicle no longer available")
+7: END IF
+8: Return SUCCESS("Vehicle locked for checkout")
+\end{verbatim}
+
+%-----------------------------------------------------------
+\subsection{5. Auction Expiration \& Auto-Close Algorithm}
+%-----------------------------------------------------------
+A Node.js cron-job that periodically sweeps the database to officially close any auctions where the end time has passed.
+
+\begin{verbatim}
+Algorithm 5: SweepExpiredAuctions()
+1: currentTime = GetCurrentServerTime()
+2: expiredAuctions = DB.Vehicles.find({ status: "Active", auctionEnd: { $lte: currentTime } })
+3: FOR EACH auction IN expiredAuctions DO
+4:     DB.Vehicles.updateOne({ _id: auction._id }, { $set: { status: "Closed" } })
+5:     winner = DB.Bids.findOne({ vehicleId: auction._id }).sort({ amount: -1 })
+6:     IF winner IS NOT NULL THEN
+7:         NotifyUser(winner.userId, "You won the auction!")
+8:         NotifySeller(auction.sellerId, "Auction ended with winner")
+9:     ELSE
+10:        NotifySeller(auction.sellerId, "Auction ended with no bids")
+11:    END IF
+12: END FOR
+\end{verbatim}
+
+%-----------------------------------------------------------
+\subsection{6. Bid Winner Determination Algorithm}
+%-----------------------------------------------------------
+Although simple in premise, this algorithm resolves potential edge cases surrounding identical timestamps or canceled bids.
+
+\begin{verbatim}
+Algorithm 6: DetermineWinner(vehicleId)
+1: validBids = DB.Bids.find({ vehicleId: vehicleId, status: "Active" })
+2: IF validBids.length == 0 THEN
+3:     Return NULL
+4: END IF
+5: Sort validBids DESCENDING by amount
+6: IF validBids[0].amount == validBids[1].amount THEN
+7:     Sort tied bids ASCENDING by TimePlaced
+8:     Return validBids[0] // Earliest bidder wins
+9: ELSE
+10:    Return validBids[0]
+11: END IF
+\end{verbatim}
+
+%-----------------------------------------------------------
+\subsection{7. Escrow Fund Release Algorithm}
+%-----------------------------------------------------------
+Ensures financial security by checking buyer confirmation before instructing the Stripe API to release the held Escrow funds to the seller's connected account.
+
+\begin{verbatim}
+Algorithm 7: ReleaseEscrow(transactionId, buyerId)
+1: transaction = DB.Transactions.findOne({ _id: transactionId, buyerId: buyerId })
+2: IF transaction.EscrowStatus != "Held" THEN
+3:     Return ERROR("Funds not held in escrow")
+4: END IF
+5: // Verify Buyer acknowledges vehicle delivery
+6: IF transaction.DeliveryConfirmed == TRUE THEN
+7:     Stripe.API.TransferFunds(transaction.StripeIntentId, transaction.sellerId)
+8:     DB.Transactions.updateOne({ _id: transactionId }, { $set: { EscrowStatus: "Released" } })
+9:     Return SUCCESS("Funds sent to seller")
+10: ELSE
+11:    Return ERROR("Delivery not yet confirmed")
+12: END IF
+\end{verbatim}
+
+%-----------------------------------------------------------
+\subsection{8. Basic Car Recommendation Algorithm}
+%-----------------------------------------------------------
+A Content-Based Filtering algorithm that analyzes a user's previous bids to suggest similar vehicles based on matching characteristics.
+
+\begin{verbatim}
+Algorithm 8: RecommendSimilarCars(userId)
+1: userBids = DB.Bids.find({ userId: userId })
+2: preferredMakes = ExtractUniqueMakes(userBids)
+3: avgBudget = CalculateAverage(userBids.amount)
+4: recommendations = DB.Vehicles.find({
+5:     make: { $in: preferredMakes },
+6:     currentBid: { $lte: avgBudget * 1.2 },
+7:     status: "Active"
+8: }).limit(5)
+9: Return recommendations
+\end{verbatim}
+
+%-----------------------------------------------------------
+\subsection{9. Dynamic Minimum Bid Calculation Algorithm}
+%-----------------------------------------------------------
+Used when a seller is drafting a listing; uses historical data to suggest a realistic starting bid based on the current market.
+
+\begin{verbatim}
+Algorithm 9: SuggestMinimumBid(make, model, year)
+1: historicalSales = DB.Vehicles.find({ 
+2:     make: make, model: model, year: year, status: "Closed" 
+3: })
+4: IF historicalSales.length == 0 THEN
+5:     Return Default_Base_Price
+6: END IF
+7: sum = 0
+8: FOR EACH sale IN historicalSales DO
+9:     sum = sum + sale.finalSalePrice
+10: END FOR
+11: avgPrice = sum / historicalSales.length
+12: // Suggest 60% of average final sale price to incite early bidding
+13: Return avgPrice * 0.60
+\end{verbatim}
+
+%-----------------------------------------------------------
+\subsection{10. Fraud Detection / Shill Bidding Prevention Algorithm}
+%-----------------------------------------------------------
+Automatically intercepts attempts by a seller to artificially inflate their own auction price, directly or via known associated tracking IDs.
+
+\begin{verbatim}
+Algorithm 10: PreventShillBidding(vehicleId, potentialBidderId, bidderIP)
+1: vehicle = DB.Vehicles.findOne({ _id: vehicleId })
+2: IF vehicle.sellerId == potentialBidderId THEN
+3:     LogFraudEvent(potentialBidderId, "Self bidding attempt")
+4:     Return ERROR("Account suspended: Sellers cannot bid on own items")
+5: END IF
+6: sellerIP = DB.Users.findOne({ _id: vehicle.sellerId }).lastIPAddress
+7: IF bidderIP == sellerIP THEN
+8:     LogFraudEvent(potentialBidderId, "IP match detection")
+9:     Return ERROR("Bid rejected: Fraud detection trigger")
+10: END IF
+11: Return SUCCESS("Bidder verified clean")
+\end{verbatim}
+
+%===========================================================
+\section{User Interface Implementation}
+%===========================================================
+
+This section showcases the graphical user interfaces developed for the Car Bidding System. These interfaces were designed to be highly intuitive, ensuring smooth navigation across all 7 operational modules.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/ui/ui_1.png}
+    \caption{System Home Page \& Hero Section}
+    \label{fig:ui_home}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/ui/ui_2.png}
+    \caption{User Authentication (Login Interface)}
+    \label{fig:ui_login}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/ui/ui_3.png}
+    \caption{User Registration \& Role Selection}
+    \label{fig:ui_register}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/ui/ui_4.png}
+    \caption{Buyer / Seller Dashboard Overview}
+    \label{fig:ui_dashboard}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/ui/ui_5.png}
+    \caption{Vehicle Auction Feed \& Filtering Mechanism}
+    \label{fig:ui_feed}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/ui/ui_6.png}
+    \caption{Vehicle Details \& Real-Time Bidding Interface}
+    \label{fig:ui_bidding}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/ui/ui_7.png}
+    \caption{Instant Buy \& Secure Escrow Checkout}
+    \label{fig:ui_checkout}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/ui/ui_8.png}
+    \caption{Seller Vehicle Listing Form}
+    \label{fig:ui_listing}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/ui/ui_9.png}
+    \caption{Admin Moderation Dashboard}
+    \label{fig:ui_admin}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/ui/ui_10.png}
+    \caption{User Profile \& Notification Settings}
+    \label{fig:ui_profile}
+\end{figure}
+
+%===========================================================
+\section*{Chapter Summary}
+%===========================================================
+
+This chapter bridged the gap between theoretical software design and physical algorithmic implementation. The specific logic governing atomic Instant Buy locks, race-condition mitigation in real-time WebSockets, robust Escrow payout verifications, and analytical recommendation engines were mathematically drafted in pseudocode. Additionally, the graphical user interfaces visually demonstrate the functional realization of these systems. These algorithms and interfaces confirm the prototype's ability to act as a secure, fast, and competitive digital vehicle marketplace.

@@ -1,0 +1,18 @@
+stateDiagram-v2
+    state "Start Add Listing" as s1
+    state "Input Details & Upload Images" as s2
+    state "Validate Input Form" as s3
+    state "Process Images to Cloudinary" as s4
+    state "Save to Database" as s5
+    state "Notify Admin" as s6
+    state "Show Validation Error" as s7
+
+    [*] --> s1
+    s1 --> s2
+    s2 --> s3 : Submit
+    s3 --> s4 : Input Valid
+    s3 --> s7 : Input Invalid
+    s4 --> s5 : URLs Received
+    s5 --> s6
+    s6 --> [*]
+    s7 --> s2 : Retry

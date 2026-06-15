@@ -1,0 +1,17 @@
+flowchart TD
+    CoreBackend((Node.js Backend System))
+    
+    System((7.0 Notification Module))
+    
+    EmailGateway((SMTP Server))
+    SMSGateway((Twilio/SMS API))
+    User((User))
+    
+    CoreBackend -- Trigger Events (Bid, Win, Ban) --> System
+    System -- Log Data --> Database[(Main DB)]
+    
+    System -- Email Payload --> EmailGateway
+    EmailGateway -- Email Delivery --> User
+    
+    System -- SMS Payload --> SMSGateway
+    SMSGateway -- SMS Delivery --> User

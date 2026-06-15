@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph Instant Buy and Escrow Module
+        
+        ClickBuy([Click 'Instant Buy' Button])
+        Confirm([Two-Step Confirmation])
+        Lock([Lock Vehicle from Bidding])
+        Pay([Submit Payment Info via Stripe])
+        Escrow([Hold Funds in Escrow])
+        Release([Release Funds to Seller])
+        Refund([Refund Funds to Buyer])
+    end
+
+    Buyer((fa:fa-user Buyer))
+    Seller((fa:fa-user Seller))
+    Admin((fa:fa-user Admin))
+    PaymentAPI((Stripe API))
+
+    Buyer -->|Initiates Purchase| ClickBuy
+    ClickBuy -->|Agrees to Terms| Confirm
+    Confirm -->|Reserves Car| Lock
+    Lock -->|Enters Details| Pay
+    Pay -->|Funds Held| Escrow
+    
+    Escrow -->|Transaction Complete| Release
+    Escrow -->|Transaction Failed| Refund
+    
+    Seller -->|Receives Funds| Release
+    Admin -->|Authorizes| Refund
+    
+    Pay -.->|API Call| PaymentAPI
+    Escrow -.->|API Call| PaymentAPI

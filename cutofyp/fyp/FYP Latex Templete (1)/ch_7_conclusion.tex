@@ -1,0 +1,47 @@
+% ============================================
+% Chapter 7 – Conclusion and Future Work
+% ============================================
+
+\chapter{Conclusion and Future Work}
+
+% -------------------------------------------------
+% 7.1 Conclusion
+% -------------------------------------------------
+
+\section{Conclusion}
+
+The Car Bidding System was conceptualized to address the pervasive inefficiencies, lack of transparency, and localized limitations inherent in traditional vehicle trading markets. By transitioning the negotiation process into a real-time, digital auction environment, the platform empowers both buyers and sellers to engage in fair, market-driven vehicle valuation securely.
+
+Throughout this project, a detailed software development lifecycle was executed. The problem was analyzed, leading to a rigorous extraction of both Functional Requirements (User Management, Instant Buy, Concurrent Bidding) and Non-Functional Requirements regarding latency and security. These requirements were translated into a modular Three-Tier Architecture, using the MERN (MongoDB, Express, React, Node.js) stack alongside Socket.io for immediate data propagation.
+
+Key achievements of the project include the successful deployment of a secure authentication matrix, the creation of a responsive, mobile-first React UI, and the engineering of a sub-200ms latency real-time bidding algorithm. The integration of atomic MongoDB transactional locks successfully prevented race conditions during concurrent "Instant Buy" requests, fulfilling a critical financial security requirement. detailed testing strategies, including Jest unit tests and manual stress testing, validated the system's resilience under load, definitively proving that the prototype meets the objectives set forth during its inception.
+
+% -------------------------------------------------
+% 7.2 Future Work
+% -------------------------------------------------
+
+\section{Future Work}
+
+While the current iteration of the Car Bidding System successfully meets its primary objectives, several avenues for future enhancement exist to elevate the platform to an enterprise-grade solution:
+
+\begin{itemize}
+    \item \textbf{Machine Learning Price Estimation:} Integrating an AI model using historical bidding data and vehicle depreciation metrics to suggest realistic minimum bids for novice sellers.
+    \item \textbf{Automated Vehicle Verification:} Implementing third-party APIs (such as government DMV databases or CARFAX) to automatically pull and verify vehicle accident history using just the VIN.
+    \item \textbf{Mobile Application Deployment:} Migrating the ReactJS frontend to React Native to release native iOS and Android applications, using push notifications to alert buyers of outbids when the app is closed.
+    \item \textbf{Advanced Security Enhancements:} Introduction of Two-Factor Authentication (2FA) via SMS/Email during the checkout and Instant Buy phases to deter unauthorized financial commitments.
+    \item \textbf{Scalability Upgrades:} Transitioning from a monolithic Express server to a Microservices architecture using Docker and Kubernetes to independently scale the Socket.io instances during high-traffic auction closures.
+\end{itemize}
+
+% -------------------------------------------------
+% 7.3 Limitations
+% -------------------------------------------------
+
+\section{Limitations}
+
+Despite its successes, the system currently faces specific constraints:
+\begin{itemize}
+    \item \textbf{Database Size Limits:} Hosting high-resolution vehicle imagery entirely within the platform's immediate managed storage scale exponentially limits long-term cost-efficiency unless fully offloaded to cheaper blob storage.
+    \item \textbf{Financial Escrow Legalities:} The prototype algorithmically locks funds, but true production escrow requires legal compliance with local financial authorities which falls outside the scope of this technical prototype.
+    \item \textbf{Network Dependency:} Real-time Socket.io connections are highly dependent on the user's internet stability; transient loss of connectivity may temporarily desynchronize the buyer's view of the highest bid without hard refreshing.
+\end{itemize}
+

@@ -1,0 +1,18 @@
+stateDiagram-v2
+    state "User enters search/filters" as s1
+    state "Send GET request with Query Params" as s2
+    state "Backend parses params ($gt, $lt, $in)" as s3
+    state "Execute Indexed MongoDB Query" as s4
+    state "Return JSON Payload" as s5
+    state "Render Grid UI" as s6
+    state "Render Empty State 'No Results'" as s7
+
+    [*] --> s1
+    s1 --> s2 : Trigger Search
+    s2 --> s3 
+    s3 --> s4 
+    s4 --> s5 : Records Found
+    s4 --> s7 : Zero Records
+    s5 --> s6
+    s6 --> [*]
+    s7 --> s1 : Change Filters

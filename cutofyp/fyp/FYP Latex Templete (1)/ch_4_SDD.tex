@@ -1,0 +1,408 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHAPTER 4 – SOFTWARE DESIGN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Software Design}
+
+%===========================================================
+\section{Design Methodology}
+%===========================================================
+
+The design of the Car Bidding System follows a modular, Component-Based Software Engineering approach built on top of a Three-Tier Architecture.
+
+%===========================================================
+\section{Module 1: User Management}
+%===========================================================
+This module dictates how buyers, sellers, and admins authenticate and manage their identities within the platform.
+
+\subsection{Use Case Diagram: User Management}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m1_usecase.png}
+    \caption{Use Case Diagram for User Management Module}
+\end{figure}
+\textit{Description:} This diagram maps the primary actions (Registration, Login, Profile Updates) against the system's external actors.
+
+\subsection{Context Diagram: User Management}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m1_context.png}
+    \caption{Context Diagram for User Management Module}
+\end{figure}
+\textit{Description:} Demonstrates the Level-0 data flow between unregistered users, the authentication system, and the database returning Auth Tokens.
+
+\subsection{Activity Diagram: User Management}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m1_activity.png}
+    \caption{Activity Diagram for the Login Process}
+\end{figure}
+\textit{Description:} Represents the step-by-step control flow of a user attempting to log into the platform, verifying hashes, and generating a Session JWT.
+
+\subsection{State Transition Diagram: User Management}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m1_state.png}
+    \caption{State Transition Diagram for User Profiles}
+\end{figure}
+\textit{Description:} Visualizes the lifecycle of a user account from pending verification to active, and potentially suspended.
+
+\subsection{Entity Relationship Diagram (ERD): User Management}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m1_erd.png}
+    \caption{ERD for User Management Module}
+\end{figure}
+\textit{Description:} Details the NoSQL document schema mappings between the USER table and their active authorization sessions.
+
+
+%===========================================================
+\section{Module 2: Vehicle Listing Management}
+%===========================================================
+This module regulates the drafting, uploading image assets, and publishing of vehicle auctions.
+
+\subsection{Use Case Diagram: Vehicle Listing}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m2_usecase.png}
+    \caption{Use Case Diagram for Vehicle Listing Module}
+\end{figure}
+\textit{Description:} Illustrates the seller-exclusive capabilities regarding drafting cars, pricing, and managing active listings.
+
+\subsection{Context Diagram: Vehicle Listing}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m2_context.png}
+    \caption{Context Diagram for Vehicle Listing Module}
+\end{figure}
+\textit{Description:} Outlines how the module interacts with the external Cloudinary Image Hosting API to return secure visual URLs.
+
+\subsection{Activity Diagram: Vehicle Listing}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m2_activity.png}
+    \caption{Activity Diagram for Creating a Listing}
+\end{figure}
+\textit{Description:} Details the seller flow of inputting car specifications, uploading imagery, and awaiting internal database saves.
+
+\subsection{State Transition Diagram: Vehicle Listing}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m2_state.png}
+    \caption{State Transition Diagram for a Vehicle Auction}
+\end{figure}
+\textit{Description:} Visualizes the transition of a car from a drafted private state to an active, moderated public state.
+
+\subsection{Entity Relationship Diagram: Vehicle Listing}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m2_erd.png}
+    \caption{ERD for Vehicle Listing Module}
+\end{figure}
+\textit{Description:} Outlines the one-to-many relationship between a master VEHICLE document and its associated high-resolution image links.
+
+
+%===========================================================
+\section{Module 3: Search \& Browsing}
+%===========================================================
+This module encompasses the global viewer feed and the database indexing algorithms used for querying.
+
+\subsection{Use Case Diagram: Search \& Browsing}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m3_usecase.png}
+    \caption{Use Case Diagram for Search \& Browsing Module}
+\end{figure}
+\textit{Description:} Mappings of how registered and unregistered users query the global auction feeds to locate relevant cars.
+
+\subsection{Context Diagram: Search \& Browsing}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m3_context.png}
+    \caption{Context Diagram for Search \& Browsing Module}
+\end{figure}
+\textit{Description:} Demonstrates how filter constraints are passed down to the database to yield paginated car lists.
+
+\subsection{Activity Diagram: Search \& Browsing}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m3_activity.png}
+    \caption{Activity Diagram for Filtering Cars}
+\end{figure}
+\textit{Description:} Traces the query parsing and execution of an Indexed MongoDB search query leading to grid UI updates.
+
+\subsection{State Transition Diagram: Search \& Browsing}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m3_state.png}
+    \caption{State Transition Diagram for the Auction Feed UI}
+\end{figure}
+\textit{Description:} Outlines the transition states of the front-end user interface as filters are applied, cleared, and items are inspected.
+
+\subsection{Entity Relationship Diagram: Search \& Browsing}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m3_erd.png}
+    \caption{ERD for Search logs and Vehicle Categories}
+\end{figure}
+\textit{Description:} Denotes how search habits are logged against users, and how vehicles are categorically sorted for UI rendering.
+
+
+%===========================================================
+\section{Module 4: Real-Time Bidding Engine}
+%===========================================================
+This module serves as the core real-time financial driver, broadcasting high-stakes auction events globally.
+
+\subsection{Use Case Diagram: Bidding Engine}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m4_usecase.png}
+    \caption{Use Case Diagram for Bidding Engine Module}
+\end{figure}
+\textit{Description:} Shows the exact interactions between active buyers, the bidding validation protocols, and the auction expiration timers.
+
+\subsection{Context Diagram: Bidding Engine}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m4_context.png}
+    \caption{Context Diagram for Bidding Engine Module}
+\end{figure}
+\textit{Description:} Outlines the bi-directional Socket.IO connections pushing outbid updates back to concurrent users.
+
+\subsection{Activity Diagram: Bidding Engine}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m4_activity.png}
+    \caption{Activity Diagram for Validating a Placed Bid}
+\end{figure}
+\textit{Description:} Tracks the backend algorithmic check applied to ensure an incoming bid safely surpasses the current highest threshold before MongoDB commits the write.
+
+\subsection{State Transition Diagram: Bidding Engine}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m4_state.png}
+    \caption{State Transition Diagram for an Individual Bid}
+\end{figure}
+\textit{Description:} Traces the life of an individual bid transaction moving from acceptance to potentially being outbid or confirmed as final winner.
+
+\subsection{Entity Relationship Diagram: Bidding Engine}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m4_erd.png}
+    \caption{ERD for Bidding Engine Module}
+\end{figure}
+\textit{Description:} Exposes the crucial BID relationships intersecting the vehicle under auction and the user who placed the funds.
+
+
+%===========================================================
+\section{Module 5: Instant Buy \& Escrow}
+%===========================================================
+This module dictates the fixed-price bypass purchasing flow and the secure holding of transactional funds.
+
+\subsection{Use Case Diagram: Instant Buy \& Escrow}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m5_usecase.png}
+    \caption{Use Case Diagram for Instant Buy Module}
+\end{figure}
+\textit{Description:} Highlights how a financial hold is initiated, funds verified via an external API, and escrow conditionally released.
+
+\subsection{Context Diagram: Instant Buy \& Escrow}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m5_context.png}
+    \caption{Context Diagram for Escrow Transactions}
+\end{figure}
+\textit{Description:} Displays interaction boundaries connecting the internal Car Bidding ecosystem with the third-party Stripe payment gateway.
+
+\subsection{Activity Diagram: Instant Buy \& Escrow}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m5_activity.png}
+    \caption{Activity Diagram for Stripe Payment Flow}
+\end{figure}
+\textit{Description:} Steps through the atomic lock of a database vehicle document transitioning to a Stripe Checkout Session via successful secure webhooks.
+
+\subsection{State Transition Diagram: Instant Buy \& Escrow}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m5_state.png}
+    \caption{State Transition Diagram for Escrowed Funds}
+\end{figure}
+\textit{Description:} Maps out the lifecycle of financial held funds navigating pending payments, dispute holds, and final releases.
+
+\subsection{Entity Relationship Diagram: Instant Buy \& Escrow}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m5_erd.png}
+    \caption{ERD for Instant Buy Escrow Module}
+\end{figure}
+\textit{Description:} Outlines how completed transactions securely bridge buyers, sellers, and the Stripe fulfillment IDs.
+
+
+%===========================================================
+\section{Module 6: Admin Oversight \& Moderation}
+%===========================================================
+This module empowers administrators to ensure platform safety, validity, and manual regulatory oversight.
+
+\subsection{Use Case Diagram: Admin Oversight}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m6_usecase.png}
+    \caption{Use Case Diagram for Admin Oversight Module}
+\end{figure}
+\textit{Description:} Documents the core duties of system admins regarding user suspensions, dispute manual resolutions, and content moderation.
+
+\subsection{Context Diagram: Admin Oversight}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m6_context.png}
+    \caption{Context Diagram for Admin Actions}
+\end{figure}
+\textit{Description:} Explains how admin command streams interact recursively with the primary database to adjust live global system availability.
+
+\subsection{Activity Diagram: Admin Oversight}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m6_activity.png}
+    \caption{Activity Diagram for Listing Moderation}
+\end{figure}
+\textit{Description:} Describes the flow of parsing a queued car upload, rendering a moderation verdict, and emitting the subsequent alert logs.
+
+\subsection{State Transition Diagram: Admin Oversight}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m6_state.png}
+    \caption{State Transition Diagram for the Admin Dashboard}
+\end{figure}
+\textit{Description:} Presents the graphical transitions an admin navigates through to enact sweeping rule changes or user suspensions.
+
+\subsection{Entity Relationship Diagram: Admin Oversight}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m6_erd.png}
+    \caption{ERD for Admin Actions and Support Tickets}
+\end{figure}
+\textit{Description:} Documents exactly how compliance disputes and targeted mitigation actions are permanently audited over time.
+
+
+%===========================================================
+\section{Module 7: Notifications \& Logging}
+%===========================================================
+This final underlying service module distributes critical alerts asynchronously without blocking main UI threads.
+
+\subsection{Use Case Diagram: Notifications}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m7_usecase.png}
+    \caption{Use Case Diagram for the Notifications Module}
+\end{figure}
+\textit{Description:} Illustrates the generation mechanisms surrounding localized system alerts and out-of-band email notifications.
+
+\subsection{Context Diagram: Notifications}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m7_context.png}
+    \caption{Context Diagram for Email Integrations}
+\end{figure}
+\textit{Description:} Models the passing of user event data out to External SMTP/Twilio channels for delivery processing.
+
+\subsection{Activity Diagram: Notifications}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m7_activity.png}
+    \caption{Activity Diagram for Firing System Events}
+\end{figure}
+\textit{Description:} Showcases the background logic trapping core financial events and deciding the best routing mechanism via Socket or Email dispatch.
+
+\subsection{State Transition Diagram: Notifications}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m7_state.png}
+    \caption{State Transition Diagram for an Alert Payload}
+\end{figure}
+\textit{Description:} Details how an alert is physically queued for asynchronous processing, either succeeding via SMTP or returning a failure retry block.
+
+\subsection{Entity Relationship Diagram: Notifications}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/m7_erd.png}
+    \caption{ERD for Notifications and Audit Trails}
+\end{figure}
+\textit{Description:} Establishes the link between a specific user profile and the extensive history of alerts they have received or interacted with.
+
+%===========================================================
+\section{Database Schema Design}
+%===========================================================
+
+The system utilizes a MongoDB NoSQL database. Below are the key document schemas (collections) that drive the application's data persistence.
+
+\begin{table}[h]
+\centering
+\caption{User Collection Schema}
+\begin{tabularx}{\textwidth}{|p{3cm}|p{3cm}|X|}
+\hline
+\textbf{Field} & \textbf{Data Type} & \textbf{Description} \\ \hline
+user\_id & ObjectId & Primary Key (Auto-generated) \\ \hline
+name & String & Full name of the user \\ \hline
+email & String & Unique email address \\ \hline
+password & String & Hashed password (bcrypt) \\ \hline
+role & Enum & Role (Buyer, Seller, Admin) \\ \hline
+isVerified & Boolean & Email verification status \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Vehicle Collection Schema}
+\begin{tabularx}{\textwidth}{|p{3cm}|p{3cm}|X|}
+\hline
+\textbf{Field} & \textbf{Data Type} & \textbf{Description} \\ \hline
+vehicle\_id & ObjectId & Primary Key \\ \hline
+seller\_id & ObjectId & Reference to User Collection \\ \hline
+make & String & Vehicle Manufacturer \\ \hline
+model & String & Vehicle Model Name \\ \hline
+startBid & Number & Minimum starting amount \\ \hline
+buyNowPrice & Number & Optional fixed price bypass \\ \hline
+status & Enum & Active, Pending, Sold, Rejected \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Bid Collection Schema}
+\begin{tabularx}{\textwidth}{|p{3cm}|p{3cm}|X|}
+\hline
+\textbf{Field} & \textbf{Data Type} & \textbf{Description} \\ \hline
+bid\_id & ObjectId & Primary Key \\ \hline
+vehicle\_id & ObjectId & Reference to Vehicle \\ \hline
+user\_id & ObjectId & Reference to Buyer User \\ \hline
+amount & Number & Monetary value of the bid \\ \hline
+timestamp & Date & Exact time of bid placement \\ \hline
+\end{tabularx}
+\end{table}
+
+%===========================================================
+\section{API Endpoint Specifications}
+%===========================================================
+
+\begin{table}[h]
+\centering
+\caption{REST API Endpoints}
+\begin{tabularx}{\textwidth}{|p{4cm}|p{2cm}|X|}
+\hline
+\textbf{Endpoint} & \textbf{Method} & \textbf{Description} \\ \hline
+/api/users/register & POST & Register new Buyer/Seller account \\ \hline
+/api/users/login & POST & Authenticate user and return JWT \\ \hline
+/api/vehicles & POST & Create a new car listing (Seller only) \\ \hline
+/api/vehicles/search & GET & Query active auctions with filters \\ \hline
+/api/bids/place & POST & Submit a new bid (Buyer only) \\ \hline
+/api/escrow/buy-now & POST & Initiate Instant Buy payment workflow \\ \hline
+/api/admin/approve & PATCH & Update listing status (Admin only) \\ \hline
+\end{tabularx}
+\end{table}
+
+%===========================================================
+\section*{Chapter Summary}
+%===========================================================
+This detailed chapter produced 35 design diagrams and detailed the underlying database schemas and API specifications for the Car Bidding System. By defining clear data structures and communication protocols, the system ensures robustness and scalability during the physical implementation phase.

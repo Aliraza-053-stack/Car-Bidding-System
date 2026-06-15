@@ -1,0 +1,65 @@
+.organizer {
+  padding: 2rem;
+  background-color: #f7f7f7;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.organizer h2 {
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+.organizer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.organizer-form label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #555;
+}
+
+.organizer-form input,
+.organizer-form textarea,
+.organizer-form button {
+  padding: 0.8rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.organizer-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.organizer-form button {
+  background-color: #6a11cb;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.organizer-form button:hover {
+  background-color: #2575fc;
+  transform: scale(1.05);
+}
+
+.organizer-message {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  color: green;
+}

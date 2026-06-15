@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> Listed : Seller posts vehicle
+    Listed --> Bidding_Active : Admin Approves Listing
+    
+    Bidding_Active --> Sold : Instant Buy Activated
+    Bidding_Active --> Bidding_Closed : Auction Time Ends
+    Bidding_Closed --> Sold : Seller Accepts Highest Bid
+    Bidding_Closed --> Unsold : No Bids / Seller Rejects
+    
+    Sold --> Payment_Pending : Checkout Initiated
+    Payment_Pending --> Completed : Payment Successful (Escrow)
+    Payment_Pending --> Cancelled : Payment Failed
+    
+    Completed --> [*]
+    Unsold --> [*]
+    Cancelled --> [*]

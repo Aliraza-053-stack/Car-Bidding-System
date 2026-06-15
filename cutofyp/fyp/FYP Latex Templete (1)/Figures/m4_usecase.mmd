@@ -1,0 +1,19 @@
+flowchart LR
+    subgraph Real-Time Bidding Engine Module
+        
+        PlaceBid([Place/Submit Bid])
+        ValidateBid([Validate Bid Amount])
+        TrackTime([Track Auction Timer])
+        Broadcast([Broadcast Highest Bid to Room])
+        CloseAuction([Close Auction & Determine Winner])
+    end
+
+    Buyer((fa:fa-user Buyer))
+    SystemTimer((Cron/System Timer))
+
+    Buyer -->|Submits Offer| PlaceBid
+    PlaceBid -->|System Checks| ValidateBid
+    ValidateBid -->|Updates Room| Broadcast
+    
+    SystemTimer -->|Monitors| TrackTime
+    TrackTime -->|Ends Bidding| CloseAuction

@@ -1,0 +1,16 @@
+flowchart TD
+    Buyer1((Buyer 1))
+    Buyer2((Buyer 2))
+    Seller((Seller))
+    
+    System((4.0 Bidding Engine Module))
+    
+    Buyer1 -- Submits Bid ($X) --> System
+    Buyer2 -- Submits Bid ($Y) --> System
+    
+    System -- Live WebSocket Broadcast ($Y) --> Buyer1
+    System -- Live WebSocket Broadcast ($Y) --> Buyer2
+    System -- Live WebSocket Broadcast ($Y) --> Seller
+    
+    System -- Outbid Email Alert --> Buyer1
+    System -- Auction Complete Email --> Seller

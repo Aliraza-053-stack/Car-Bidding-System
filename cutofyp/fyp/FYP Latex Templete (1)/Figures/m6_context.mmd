@@ -1,0 +1,10 @@
+flowchart TD
+    Admin((Admin))
+    
+    System((6.0 Admin Oversight Module))
+    DB[(Main Database)]
+    
+    Admin -- Moderation Commands (Ban, Approve) --> System
+    System -- Dashboard Analytics & Reporting Data --> Admin
+    
+    System -- Status Updates --> DB

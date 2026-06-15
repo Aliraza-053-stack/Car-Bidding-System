@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> Viewing_Dashboard : Admin Logs In
+    
+    Viewing_Dashboard --> Reviewing_Listing : Selects Pending Listing
+    Reviewing_Listing --> Listing_Approved : Clicks Approve
+    Reviewing_Listing --> Listing_Rejected : Clicks Reject
+    Listing_Approved --> Viewing_Dashboard
+    Listing_Rejected --> Viewing_Dashboard
+    
+    Viewing_Dashboard --> Managing_User : Selects User Profile
+    Managing_User --> User_Suspended : Clicks Suspend
+    Managing_User --> User_Active : Clicks Restore
+    User_Suspended --> Viewing_Dashboard
+    User_Active --> Viewing_Dashboard
+    
+    Viewing_Dashboard --> [*]

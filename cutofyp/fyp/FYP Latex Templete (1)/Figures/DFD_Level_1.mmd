@@ -1,0 +1,33 @@
+flowchart TD
+    %% Level 1 DFD
+    Buyer((Buyer))
+    Seller((Seller))
+    Admin((Admin))
+    
+    P1((1.0 User Management))
+    P2((2.0 Vehicle Listing Mgmt))
+    P3((3.0 Bidding Engine))
+    P4((4.0 Payment Processing))
+    
+    D1[(D1. Users)]
+    D2[(D2. Vehicles)]
+    D3[(D3. Bids)]
+    D4[(D4. Transactions)]
+    
+    %% Flows
+    Buyer -->|Register/Login| P1
+    Seller -->|Register/Login| P1
+    Admin -->|Manage| P1
+    P1 <--> D1
+    
+    Seller -->|Post Vehicle| P2
+    Buyer -->|Browse/Search| P2
+    P2 <--> D2
+    
+    Buyer -->|Place Bid| P3
+    P3 <--> D3
+    P3 -->|Update Highest Bid| P2
+    
+    Buyer -->|Instant Buy / Checkout| P4
+    P4 <--> D4
+    P4 -->|Mark Sold| P2

@@ -1,0 +1,91 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font-family: Arial, sans-serif; line-height: 1.6; }
+  h1 { color: #2C3E50; }
+  h2 { color: #2980B9; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+  h3 { color: #16A085; }
+  table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+  th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+  th { background-color: #f2f2f2; }
+</style>
+</head>
+<body>
+
+<h1>Project Documentation: Car Bidding System</h1>
+
+<h2>1. Executive Summary</h2>
+<p>The <strong>Car Bidding System (Vehicle Bidding App)</strong> is a comprehensive web-based platform designed to facilitate the process of buying and selling vehicles through competitive online bidding and direct purchases. This platform ensures secure, real-time bid updates and provides an extensive administrative panel for managing operations, resolving disputes, and monitoring activity.</p>
+
+<h2>2. Admin Credentials &amp; Access Logic</h2>
+<p><strong>Important Note on Admin Accounts:</strong> Upon codebase analysis, the system does not utilize hardcoded default admin credentials. Instead, the user management module allows the dynamic creation of administrators through the sign-up API.</p>
+<p><strong>How to obtain an Admin Account:</strong></p>
+<p>You can create an admin account by sending a POST request to the <code>/signup</code> endpoint with the role defined as <code>admin</code>.</p>
+<ul>
+    <li><strong>Endpoint:</strong> <code>POST /api/users/signup</code></li>
+    <li><strong>Payload Example:</strong>
+        <pre>
+{
+  "name": "Admin User",
+  "email": "admin@carbidding.com",
+  "password": "SecurePassword123!",
+  "role": "admin"
+}
+        </pre>
+    </li>
+</ul>
+<p>Once you register an account with these credentials, you will be able to log in and use it to access the administrative dashboard features.</p>
+
+<h2>3. Technologies &amp; Languages Used</h2>
+<ul>
+    <li><strong>Frontend Interface:</strong> ReactJS (Web), React Native (Mobile Interface Compatibility)</li>
+    <li><strong>Backend Server:</strong> Node.js with Express.js</li>
+    <li><strong>Database Storage:</strong> MongoDB (NoSQL) with Mongoose ORM</li>
+    <li><strong>Authentication:</strong> JSON Web Tokens (JWT) &amp; bcryptjs for password hashing</li>
+    <li><strong>Payment Processing:</strong> Stripe Gateway Integration</li>
+</ul>
+
+<h2>4. System Modules &amp; Features</h2>
+
+<h3>4.1 User Management</h3>
+<ul>
+    <li><strong>Roles:</strong> Buyer, Seller, Admin.</li>
+    <li><strong>Features:</strong> Registration, Secure JWT Login, Profile Management, Password Encryption.</li>
+</ul>
+
+<h3>4.2 Vehicle Search &amp; Browsing</h3>
+<ul>
+    <li><strong>Features:</strong> Advanced search functionality based on categories (Make, Model, Year, Price, Body Type).</li>
+    <li><strong>Listing Details:</strong> Vehicles display real-time minimum bids, Instant Buy prices, specifications, and seller ratings.</li>
+</ul>
+
+<h3>4.3 Real-Time Bidding Management</h3>
+<ul>
+    <li><strong>Features:</strong> Buyers can place dynamic bids, while the system instantaneously updates the highest bid across all connected clients. Outbid alerts and auction closing notifications are handled efficiently.</li>
+</ul>
+
+<h3>4.4 Instant Buy &amp; Escrow Payments</h3>
+<ul>
+    <li><strong>Features:</strong> Buyers can bypass the bidding process altogether by choosing the "Instant Buy" option. Transactions are mapped through a secure Payment Gateway (Stripe) to protect user finances.</li>
+</ul>
+
+<h3>4.5 Seller Dashboard</h3>
+<ul>
+    <li><strong>Features:</strong> Allows sellers to manually add vehicle listings, upload multiple high-resolution images, manage active bids, and handle inquiries.</li>
+</ul>
+
+<h3>4.6 Administrative Panel</h3>
+<ul>
+    <li><strong>Features:</strong> Full oversight across the platform. Admins can moderate users (block/delete), approve vehicle listings to prevent fraudulent behavior, oversee sensitive transactions, and verify account authenticity.</li>
+</ul>
+
+<h2>5. Core Business Logic &amp; Rules</h2>
+<ul>
+    <li><strong>Bid Validation:</strong> An incoming bid must strictly be greater than the current highest bid stored in the database.</li>
+    <li><strong>Instant Buy Conflict Resolution:</strong> If an 'Instant Buy' is initiated and processed, the vehicle is locked, and active bidding is voided securely.</li>
+    <li><strong>Role Separation:</strong> Distinct access control measures prevent buyers from publishing listings and sellers from bidding on their own vehicles (preventing shill bidding). Only the Admin can block suspicious items.</li>
+</ul>
+
+</body>
+</html>

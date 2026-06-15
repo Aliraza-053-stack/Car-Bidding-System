@@ -1,0 +1,30 @@
+flowchart LR
+    subgraph User Management Module
+        
+        Register([Register Account])
+        Login([Login to Platform])
+        Verify([Verify Email])
+        ManageProfile([Manage User Profile])
+        RecoverPwd([Recover Password])
+    end
+
+    Buyer((fa:fa-user Buyer))
+    Seller((fa:fa-user Seller))
+    Admin((fa:fa-user Admin))
+
+    Buyer -->|Creates Account| Register
+    Seller -->|Creates Account| Register
+    
+    Buyer -->|Authenticates| Login
+    Seller -->|Authenticates| Login
+    Admin -->|Authenticates| Login
+    
+    Buyer -->|Confirms Email| Verify
+    Seller -->|Confirms Email| Verify
+    
+    Buyer -->|Updates Info| ManageProfile
+    Seller -->|Updates Info| ManageProfile
+    Admin -->|Updates Info| ManageProfile
+    
+    Buyer -->|Resets Password| RecoverPwd
+    Seller -->|Resets Password| RecoverPwd

@@ -1,0 +1,18 @@
+stateDiagram-v2
+    state "Core System Emits Event (e.g., Auction Won)" as s1
+    state "Notification Service Traps Event" as s2
+    state "Determine Recipients (Buyer, Seller)" as s3
+    state "Write to Database Notification Table" as s4
+    state "Render Dynamic Email Template" as s5
+    state "Dispatch via SMTP" as s6
+    state "Push event to active WebSocket clients" as s7
+
+    [*] --> s1
+    s1 --> s2
+    s2 --> s3
+    s3 --> s4
+    s4 --> s5
+    s5 --> s6
+    s4 --> s7
+    s6 --> [*]
+    s7 --> [*]

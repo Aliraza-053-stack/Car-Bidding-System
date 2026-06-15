@@ -1,0 +1,95 @@
+% ==============================
+% Chapter 2 – Problem Definition
+% ==============================
+
+\chapter{Problem Definition}
+% --------------------------------
+% 2.1 Problem Statement
+% --------------------------------
+
+\section{Problem Statement}
+
+The traditional vehicle buying and selling process frequently suffers from inefficiencies that negatively impact both buyers and sellers. Physical marketplaces limit market reach to localized areas, making it difficult for sellers to find genuine buyers willing to offer a fair price. Concurrently, buyers face challenges identifying reliable sellers and face a lack of transparency in vehicle pricing, often resulting in prolonged, manual negotiations. Furthermore, without a structured regulatory or escrow framework, physical and semi-digital vehicle trading experiences a high risk of scams, fraud, and payment disputes. There is no unified system that allows for simultaneous, transparent competitive bidding wrapped in a secure payment environment, leaving a significant gap in the digital automotive trading sector.
+
+% --------------------------------
+% 2.2 Proposed Solution Overview
+% --------------------------------
+
+To address these core challenges, the \textbf{Car Bidding System} serves as a detailed web-based platform that digitizes and automates the vehicle trading lifecycle. By introducing a real-time, competitive auction model powered by WebSockets, the platform democratizes pricing by allowing the market to define a vehicle’s worth transparently. It provides sellers with a broad digital audience and equips buyers with detailed vehicle specifications, imagery, and instant bidding capabilities. The system significantly enhances trust and operational security by implementing user authentication, role-based access, and a Stripe-integrated escrow structure that secures funds until vehicle delivery is confirmed. This solution eliminates manual negotiation overhead and creates a smooth, end-to-end digital vehicle purchasing experience.
+
+% --------------------------------
+% 2.3 Objectives of the Proposed System
+% --------------------------------
+
+\section{Objectives of the Proposed System}
+
+The primary objectives of the Car Bidding System are designed to directly resolve the challenges identified in the problem statement:
+
+\begin{enumerate}
+    \item \textbf{Develop} a centralized digital marketplace where sellers can list vehicles and buyers can participate in transparent, real-time auctions.
+    \item \textbf{Provide} an ``Instant Buy'' functionality to allow users to bypass bidding and purchase a vehicle immediately at a fixed price.
+    \item \textbf{Ensure} secure and reliable transactions by integrating an escrow-based payment gateway that protects both parties.
+    \item \textbf{Improve} user trust and accountability through verified accounts, rating mechanisms, and detailed bidding histories.
+    \item \textbf{Automate} the negotiation process by letting a real-time bidding engine determine the highest market price fairly and accurately.
+\end{enumerate}
+
+% --------------------------------
+% 2.4 Scope of the System
+% --------------------------------
+
+\section{Scope of the System}
+
+The scope of the Car Bidding System encompasses a fully responsive web application accessible across desktop, tablet, and mobile platforms. The system targets individual buyers, individual sellers, and platform administrators. Core functionalities within the scope include user registration and role management, detailed vehicle listing creation with image uploads, real-time competitive bidding via WebSockets, strict auction time management, an Instant Buy feature, and secure payment processing. The scope does not include physical vehicle inspection services, physical vehicle delivery, or post-purchase insurance handling. The platform acts strictly as the digital facilitator for the transaction and bidding process.
+
+% --------------------------------
+% 2.5 System Architecture and Modules
+% --------------------------------
+
+\section{System Architecture and Modules}
+
+The Car Bidding System utilizes a classic Three-Tier Web Architecture, heavily reliant on the MERN stack (MongoDB, Express, React, Node.js). This design enforces a strict separation of concerns, dividing the system into the Presentation Layer (React UI), the Application/Business Logic Layer (Node.js/Express controllers and Socket.io bidding engine), and the Data Layer (MongoDB). A modular design approach ensures that critical components operate independently but communicate seamlessly via RESTful APIs and WebSocket events. The system is divided into exactly seven distinct modules.
+
+% --------------------------------
+% 2.5.1 Module Descriptions
+% --------------------------------
+
+\subsection{Module 1: User Management}
+This module handles the foundational identity and security operations of the platform. It manages user registrations, role definitions (Buyer, Seller, Admin), secure password-hashed logins, profile management, and session handling via JWT.
+
+\subsection{Module 2: Vehicle Listing Management}
+This module empowers sellers to populate the marketplace. It allows authenticated sellers to draft, publish, and manage vehicle advertisements. It includes handling high-resolution image uploads to Cloudinary, setting minimum bid thresholds, and configuring optional instant buy limits.
+
+\subsection{Module 3: Search and Browsing}
+This module provides the core product discovery experience. Buyers can view active listings in a globally paginated feed and precisely filter vehicles by physical attributes like Make, Year, and maximum budget, using highly indexed database queries.
+
+\subsection{Module 4: Real-Time Bidding Engine}
+The central operational module handling the real-time financial competition. It processes incoming bids to ensure mathematical validity, updates the ledger via WebSockets in milliseconds, logs bidding history, and strictly enforces auction timer closures.
+
+\subsection{Module 5: Instant Buy and Escrow}
+This module caters to immediate purchases and financial security. It bypasses bidding to lock a vehicle atomically, integrates deeply with Stripe capabilities to capture payments, and securely holds funds in escrow until the buyer confirms safe vehicle delivery.
+
+\subsection{Module 6: Admin Oversight and Moderation}
+The administrative module provides oversight tools for platform operators to ensure community safety. Admins utilize this module to approve or reject pending vehicle submissions, suspend fraudulent users, and manually resolve any deadlocked financial escrow disputes.
+
+\subsection{Module 7: Notifications and Logging}
+A background infrastructure module ensuring constant communication and immutable ledger trails. It handles the dispatching of outbid emails, winning confirmations, and in-app socket alerts, while permanently logging all financial and administrative actions for security audits.
+
+% --------------------------------
+% 2.7 Assumptions and Dependencies
+% --------------------------------
+
+\section{Assumptions and Dependencies}
+
+\begin{itemize}
+    \item The system assumes that all users (buyers, sellers, admins) have stable internet connectivity.
+    \item The system’s real-time capabilities heavily depend on standard WebSocket protocol support in modern browsers.
+    \item Secure financial transactions depend entirely on the persistent availability of the integrated third-party payment gateway API (e.g., Stripe).
+    \item File hosting depends on the availability of the integrated image hosting platform (e.g., Cloudinary).
+    \item It is assumed that sellers provide accurate and truthful representations of their vehicles.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Chapter Summary}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+This chapter clearly defined the inefficient, fragmented nature of traditional vehicle marketplaces and introduced the Car Bidding System as a modern, transparent solution. System objectives were outlined, centering around real-time bidding, user security, and automated pricing discoverability. The three-tier architectural scope was established alongside exactly seven highly specific functional modules mapping from foundational user management and complex bidding engines up to granular administrative governance and notifications. The chapter highlighted crucial assumptions regarding network stability and third-party payment gateways, setting a definitive baseline for the detailed requirements elaboration.

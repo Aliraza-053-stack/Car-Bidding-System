@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph Vehicle Listing Management Module
+        
+        DraftListing([Draft New Vehicle Listing])
+        UploadImages([Upload Images])
+        SetPrice([Set Opening & Instant Buy Price])
+        Publish([Publish Listing for Approval])
+        EditListing([Edit Active Listing])
+        DeleteListing([Delete Listing])
+    end
+
+    Seller((fa:fa-user Seller))
+    Admin((fa:fa-user Admin))
+
+    Seller -->|Enters Details| DraftListing
+    DraftListing -->|Adds Photos| UploadImages
+    UploadImages -->|Sets Value| SetPrice
+    SetPrice -->|Submits| Publish
+    
+    Seller -->|Modifies| EditListing
+    Seller -->|Removes| DeleteListing
+    
+    Admin -->|Approves/Rejects| Publish
+    %% Admin approves it, but it's part of moderation. Just showing they interact here.
+    Admin -->|Moderates| DeleteListing

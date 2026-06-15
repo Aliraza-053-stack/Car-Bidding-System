@@ -1,0 +1,43 @@
+flowchart LR
+    subgraph Car Bidding System
+        
+        
+        %% Buyer Actions
+        B_Register([Register Account])
+        B_Login([Login])
+        B_Browse([Browse/Search Vehicles])
+        B_View([View Vehicle Details])
+        B_Bid([Place Bid])
+        B_Buy([Instant Buy])
+        
+        %% Seller Actions
+        S_Register([Register Account])
+        S_Login([Login])
+        S_Add([Add Vehicle Listing])
+        
+        %% Admin Actions
+        A_Login([Login])
+        A_Manage([Manage Users])
+        A_Monitor([Monitor Bids & Transactions])
+    end
+
+    %% Actors
+    Buyer((fa:fa-user Buyer))
+    Seller((fa:fa-user Seller))
+    Admin((fa:fa-user Admin))
+
+    %% Connections
+    Buyer -->|Creates Account| B_Register
+    Buyer -->|Authenticates| B_Login
+    Buyer -->|Views Feed| B_Browse
+    Buyer -->|Checks Specs| B_View
+    Buyer -->|Makes Offer| B_Bid
+    Buyer -->|Purchases| B_Buy
+
+    Seller -->|Creates Account| S_Register
+    Seller -->|Authenticates| S_Login
+    Seller -->|Posts Car| S_Add
+
+    Admin -->|Authenticates| A_Login
+    Admin -->|Moderates| A_Manage
+    Admin -->|Oversees| A_Monitor

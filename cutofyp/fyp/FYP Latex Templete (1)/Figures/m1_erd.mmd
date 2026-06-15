@@ -1,0 +1,20 @@
+erDiagram
+    USER {
+        string _id PK
+        string FullName
+        string Email UK
+        string PasswordHash
+        string Role "Buyer | Seller | Admin"
+        boolean IsVerified
+        string ProfileImageURL
+        timestamp CreatedAt
+    }
+    
+    USER_SESSION {
+        string session_id PK
+        string user_id FK
+        string JWT_Token
+        timestamp ExpiresAt
+    }
+
+    USER ||--o{ USER_SESSION : has_active

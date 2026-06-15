@@ -1,0 +1,42 @@
+erDiagram
+    USER ||--o{ VEHICLE : posts
+    USER ||--o{ BID : places
+    USER ||--o{ TRANSACTION : completes
+    
+    VEHICLE ||--o{ BID : receives
+    VEHICLE ||--o| TRANSACTION : linked_to
+    
+    USER {
+        string userID PK
+        string Role
+        string Name
+        string Email
+        string PasswordHash
+    }
+    
+    VEHICLE {
+        string vehicleID PK
+        string sellerID FK
+        string Make
+        string Model
+        int MinimumBid
+        int InstantBuyPrice
+        string Status
+    }
+    
+    BID {
+        string bidID PK
+        string vehicleID FK
+        string buyerID FK
+        int Amount
+        timestamp TimePlaced
+    }
+    
+    TRANSACTION {
+        string transactionID PK
+        string buyerID FK
+        string sellerID FK
+        string vehicleID FK
+        int Amount
+        string Status
+    }

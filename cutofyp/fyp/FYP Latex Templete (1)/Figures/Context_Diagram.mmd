@@ -1,0 +1,14 @@
+flowchart TD
+    %% Context Diagram
+    Buyer((Buyer))
+    Seller((Seller))
+    Admin((Admin))
+    PaymentAPI((Payment Gateway))
+
+    System[Car Bidding System]
+
+    Buyer -- Browses, Bids, Buys --> System
+    Seller -- Posts Vehicles, Manages Bids --> System
+    Admin -- Monitors, Manages Users --> System
+    System -- Processes Payments, Escrow --> PaymentAPI
+    PaymentAPI -- Returns Payment Status --> System

@@ -1,0 +1,19 @@
+flowchart TD
+    %% Architecture Diagram - Three Tier
+    subgraph Presentation Layer 
+        ReactApp[React Frontend Web App]
+    end
+
+    subgraph Business Logic Layer
+        NodeServer[Node.js backend / Express]
+        SocketIO[Socket.io Bidding Engine]
+    end
+
+    subgraph Data Layer
+        MongoDB[(MongoDB Database)]
+    end
+
+    ReactApp -- HTTP REST --> NodeServer
+    ReactApp -- WebSockets --> SocketIO
+    NodeServer -- Mongoose --> MongoDB
+    SocketIO -- Pub/Sub Updates --> MongoDB
